@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Diabetes Care Pro">
+<meta name="theme-color" content="#1b5e20">
+<title>Diabetes Care Pro · ថែទាំទឹកនោមផ្អែម</title>
+<style>
+:root{
+  --g:#1b5e20;--g2:#2e7d32;--gl:#e8f5e9;
+  --r:#b71c1c;--r2:#d32f2f;--rl:#ffebee;
+  --y:#f57f17;--y2:#fbc02d;--yl:#fff8e1;
+  --b:#0d47a1;--b2:#1976d2;--bl:#e3f2fd;
+  --bg:#f0f4f3;--c:#ffffff;--t:#111827;--m:#4b5563;--bd:#e5e7eb;
+  --sh:0 2px 10px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,'Khmer OS Battambang','Khmer OS','Noto Sans Khmer',sans-serif;
+  background:var(--bg);color:var(--t);
+  padding-bottom:96px;font-size:17px;line-height:1.5;
+}
+header{
+  background:linear-gradient(135deg,var(--g),var(--g2));
+  color:#fff;padding:12px 16px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+header h1{font-size:19px;margin:0;display:flex;align-items:center;gap:8px}
+.hdr-btns{display:flex;gap:6px;align-items:center}
+.pill-btn{
+  background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
+  border-radius:20px;padding:7px 12px;font-weight:700;font-size:14px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+}
+#langBtn{background:#fff;color:var(--g);border:0}
+main{padding:14px;max-width:740px;margin:auto}
+.card{
+  background:var(--c);border-radius:16px;padding:16px;margin-bottom:14px;
+  box-shadow:var(--sh);border:1px solid rgba(0,0,0,.04);
+}
+.card-hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.card h2{margin:0;font-size:18px;color:var(--g);display:flex;align-items:center;gap:6px}
+.speak-btn{
+  background:var(--bl);color:var(--b);border:1px solid #bbdefb;
+  border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.speak-btn.playing{background:var(--b2);color:#fff}
+label{display:block;margin:10px 0 4px;font-size:15px;font-weight:700;color:#374151}
+input,select,textarea{
+  width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;
+  font-size:17px;background:#fff;color:var(--t);font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2);box-shadow:0 0 0 3px rgba(46,125,50,.15)}
+button.main{
+  width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;
+  background:var(--g2);color:#fff;font-size:17px;font-weight:700;cursor:pointer;
+  box-shadow:0 2px 6px rgba(46,125,50,.25);
+}
+button.main:active{transform:scale(.99)}
+button.sec{
+  width:100%;margin-top:8px;padding:12px;border:1.5px solid var(--g2);border-radius:12px;
+  background:#fff;color:var(--g2);font-size:16px;font-weight:700;cursor:pointer;
+}
+button.small{
+  border:0;background:#f1f5f9;color:#334155;border-radius:10px;
+  padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;
+}
+button.small.ok-btn{background:var(--gl);color:var(--g)}
+button.small.del-btn{background:#fee2e2;color:var(--r)}
+nav{
+  position:fixed;bottom:0;left:0;right:0;background:#fff;
+  display:flex;overflow-x:auto;border-top:1px solid #d1d5db;
+  padding-bottom:env(safe-area-inset-bottom);z-index:20;
+  box-shadow:0 -2px 10px rgba(0,0,0,.06);
+}
+nav button{
+  flex:0 0 auto;min-width:78px;border:0;background:none;
+  padding:8px 6px 10px;font-size:12px;color:#4b5563;cursor:pointer;font-family:inherit;
+}
+nav button.on{color:var(--g);font-weight:700;background:var(--gl);border-top:3px solid var(--g)}
+nav button span{display:block;font-size:23px;margin-bottom:2px}
+.row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--bd);gap:10px;
+}
+.row:last-child{border:0}
+.tag{
+  padding:4px 11px;border-radius:20px;color:#fff;font-size:13px;
+  font-weight:700;white-space:nowrap;display:inline-block;
+}
+.ok{background:var(--g2)}.mid{background:var(--y2);color:#111}.bad{background:var(--r2)}
+.alert{
+  background:var(--rl);border:2px solid var(--r2);border-radius:14px;
+  padding:14px;margin-bottom:14px;color:#7f1d1d;
+}
+.warn-box{
+  background:var(--yl);border:2px solid var(--y2);border-radius:14px;
+  padding:12px 14px;margin-bottom:14px;color:#78350f;font-size:15px;
+}
+.big{font-size:32px;font-weight:800;line-height:1.15}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat{
+  background:var(--gl);border-radius:14px;padding:12px 10px;text-align:center;
+  border:1px solid #c8e6c9;
+}
+.stat.blue{background:var(--bl);border-color:#bbdefb}
+.stat.amber{background:var(--yl);border-color:#ffe082}
+.stat.red{background:var(--rl);border-color:#ffcdd2}
+.stat small{display:block;color:#374151;font-size:13px;margin-bottom:4px}
+canvas{width:100%;height:210px;display:block}
+.muted{color:var(--m);font-size:14px}
+a{text-decoration:none}
+
+/* Food accordion */
+.fd{border-bottom:1px solid var(--bd)}
+.fd summary{display:flex;align-items:center;gap:10px;padding:11px 0;list-style:none;cursor:pointer}
+.fd summary::-webkit-details-marker{display:none}
+.em{font-size:34px;width:46px;text-align:center}
+.fn{flex:1;font-weight:700;font-size:16px}
+.fb{padding:4px 0 14px 56px;font-size:15px;color:#1f2937}
+.fb p{margin:6px 0}
+.chip-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{
+  border:1px solid #cbd5e1;background:#f8fafc;border-radius:20px;
+  padding:6px 12px;font-size:14px;cursor:pointer;font-weight:600;
+}
+.chip.on{background:var(--g2);color:#fff;border-color:var(--g2)}
+
+/* SOS */
+.sos{border-radius:16px;padding:14px;margin-bottom:14px;border:3px solid}
+.sos .hero{font-size:56px;text-align:center;line-height:1.1}
+.ico-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.ico{width:30%;min-width:90px;background:#fff;border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;font-weight:600}
+.ico b{display:block;font-size:30px}
+.steps{display:flex;flex-direction:column;gap:4px}
+.step{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600}
+.step b{font-size:30px}
+.arrow{text-align:center;font-size:16px;line-height:1}
+.sos-low{background:#ffebee;border-color:#c62828}
+.sos-high{background:#fff8e1;border-color:#f9a825}
+.sos-hosp{background:#e3f2fd;border-color:#1565c0}
+.tip{border-bottom:1px solid var(--bd)}
+.tip summary{padding:11px 0;font-weight:700;cursor:pointer;font-size:16px}
+.tip div{padding:0 0 12px;font-size:15px;color:#1f2937}
+
+/* Foot map */
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.foot-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center}
+.zone-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.zbtn{border:1px solid #94a3b8;background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.zbtn.on{background:var(--r2);color:#fff;border-color:var(--r2);font-weight:700}
+
+/* Notification Banner & Modal */
+.notif-banner{
+  position:fixed;top:64px;left:12px;right:12px;max-width:716px;margin:auto;
+  background:#1e293b;color:#fff;border-radius:14px;padding:14px 16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);z-index:50;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border-left:6px solid #22c55e;animation:slideDown .25s ease;
+}
+@keyframes slideDown{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.switch{position:relative;display:inline-block;width:50px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;border-radius:34px;transition:.2s}
+.slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked + .slider{background:var(--g2)}
+input:checked + .slider:before{transform:translateX(22px)}
+
+@media print{
+  header,nav,.no-print{display:none!important}
+  body{background:#fff;padding:0;font-size:14px}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+}
+</style>
+<link rel="manifest" id="pwaManifest">
+<style id="proUpgradeCss">
+body.senior-mode{font-size:20px;line-height:1.65}
+body.senior-mode .card{padding:18px;border-width:2px}
+body.senior-mode .card h2{font-size:21px}
+body.senior-mode button.main{padding:17px;font-size:19px}
+body.senior-mode nav button{min-width:88px;font-size:13px}
+body.senior-mode nav button span{font-size:27px}
+body.senior-mode .big{font-size:36px}
+.pin-overlay{
+  position:fixed;inset:0;background:linear-gradient(135deg,#1b5e20,#0d47a1);
+  z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff;
+}
+.pin-box{
+  background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:24px;
+  width:100%;max-width:360px;text-align:center;
+}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:16px 0}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;background:transparent}
+.pin-dot.on{background:#fff}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pin-key{
+  background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);
+  border-radius:14px;padding:14px;font-size:22px;font-weight:700;cursor:pointer;
+}
+.pin-key:active{background:rgba(255,255,255,.35)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="hdr-btns">
+    <button class="pill-btn" id="notifTopBtn" onclick="go('notif')">🔔</button>
+    <button class="pill-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</header>
+<div id="inAppNotif"></div>
+<div id="pinLockScreen"></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+
+<script>
+const T={
+  km:{
+    app:'ថែទាំទឹកនោមផ្អែម Pro',
+    home:'ទំព័រដើម',sugar:'ជាតិស្ករ',meds:'ថ្នាំ',food:'អាហារ',
+    move:'ហាត់ប្រាណ',body:'ទម្ងន់/សម្ពាធ',checks:'ពិនិត្យ',feet:'ថែជើង',
+    sos:'អាសន្ន',week:'របាយការណ៍',notif:'រំលឹក',
+    save:'រក្សាទុក',date:'កាលបរិច្ឆេទ',time:'ម៉ោង',note:'កំណត់ចំណាំ',
+    empty:'មិនទាន់មានទិន្នន័យ',today:'ថ្ងៃនេះ',
+    backup:'ទាញយកទិន្នន័យទុកបម្រុង (Backup)',restore:'ដាក់ទិន្នន័យចូលវិញ (Restore)',
+    listen:'🔊 ស្តាប់ការណែនាំ',stopAudio:'⏹️ ឈប់ស្តាប់'
+  },
+  en:{
+    app:'Diabetes Care Pro',
+    home:'Home',sugar:'Sugar',meds:'Medicine',food:'Food',
+    move:'Exercise',body:'Weight & BP',checks:'Checkups',feet:'Foot care',
+    sos:'Emergency',week:'Report',notif:'Reminders',
+    save:'Save',date:'Date',time:'Time',note:'Note',
+    empty:'No data yet',today:'Today',
+    backup:'Download Backup (JSON)',restore:'Restore Data',
+    listen:'🔊 Listen',stopAudio:'⏹️ Stop'
+  }
+};
+
+let lang=localStorage.getItem('lang')||'km';
+function t(k){return (T[lang]&&T[lang][k])||k}
+function L(km,en){return lang==='km'?km:en}
+function toggleLang(){stopSpeak();lang=lang==='km'?'en':'km';localStorage.setItem('lang',lang);render()}
+
+const KEY='dcare_pro_v2';
+let D;
+try{
+  D=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('dcare_v1')||'null');
+}catch(e){D=null}
+if(!D)D={};
+['sugar','meds','medLog','food','move','body','checks','feet','reminders'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
+if(!D.contacts)D.contacts={doctor:'',phone:'',emergency:''};
+if(!D.settings)D.settings={sound:true,lastBackup:'',lastNotifKey:'',senior:false,ttsRate:0.92,pin:''};
+if(typeof D.settings.senior!=='boolean')D.settings.senior=false;
+if(!D.settings.ttsRate)D.settings.ttsRate=0.92;
+if(typeof D.settings.pin!=='string')D.settings.pin='';
+if(!Array.isArray(D.hypoLog))D.hypoLog=[];
+if(!D.reminders.length){
+  D.reminders=[
+    {id:'r1',titleKm:'វាស់ជាតិស្ករពេលព្រឹកមុនបាយ',titleEn:'Morning fasting blood sugar check',time:'06:30',type:'sugar',on:true},
+    {id:'r2',titleKm:'លេបថ្នាំពេលព្រឹក',titleEn:'Take morning medicine',time:'07:30',type:'meds',on:true},
+    {id:'r3',titleKm:'ដើរហាត់ប្រាណ ៣០ នាទី',titleEn:'Walk for 30 minutes',time:'17:00',type:'move',on:true},
+    {id:'r4',titleKm:'ពិនិត្យជើង និងលាបឡូសិន',titleEn:'Evening foot check & lotion',time:'20:00',type:'feet',on:true}
+  ];
+}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+function pad(n){return String(n).padStart(2,'0')}
+function fmt(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return fmt(new Date())}
+function nowT(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function $(id){return document.getElementById(id)}
+function val(id){return $(id)?$(id).value:''}
+function removeItem(list,id){D[list]=D[list].filter(x=>x.id!==id);save();render()}
+function daysAgo(n){const d=new Date();d.setDate(d.getDate()-n);return fmt(d)}
+function cmpDT(a,b){return (a.date+a.time)<(b.date+b.time)?1:-1}
+
+/* ================= TEXT TO SPEECH & SOUND ================= */
+let speaking=false;
+function speakText(txt,btn){
+  if(!('speechSynthesis' in window)){
+    alert(L('កម្មវិធីរុករកនេះមិនគាំទ្រការអានសំឡេងទេ។','Text-to-speech is not supported on this browser.'));
+    return;
+  }
+  if(speaking){stopSpeak();return;}
+  localStorage.setItem('lastSpeechTxt',txt);
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang=lang==='km'?'km-KH':'en-US';
+  u.rate=Number(D.settings.ttsRate)||0.92;
+  speaking=true;
+  if(btn){btn.classList.add('playing');btn.innerHTML=t('stopAudio');}
+  u.onend=u.onerror=()=>{
+    speaking=false;
+    if(btn){btn.classList.remove('playing');btn.innerHTML=t('listen');}
+  };
+  window.speechSynthesis.speak(u);
+}
+function replayLastSpeech(){
+  const last=localStorage.getItem('lastSpeechTxt')||'';
+  if(last)speakText(last);
+}
+function registerOfflinePWA(){
+  try{
+    const manifest={name:'Diabetes Care Pro',short_name:'DiabetesCare',start_url:'.',display:'standalone',background_color:'#f0f4f3',theme_color:'#1b5e20'};
+    const mEl=$('pwaManifest');
+    if(mEl)mEl.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));
+    if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+      const swCode="const CACHE='dcare-pro-v1';self.addEventListener('install',e=>{self.skipWaiting();});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const c=res.clone();caches.open(CACHE).then(ch=>ch.put(e.request,c)).catch(()=>{});return res;}).catch(()=>caches.match('./'))));});";
+      navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}))).catch(()=>{});
+    }
+  }catch(e){}
+}
+function stopSpeak(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  speaking=false;
+  document.querySelectorAll('.speak-btn').forEach(b=>{b.classList.remove('playing');b.innerHTML=t('listen');});
+}
+function playChime(){
+  if(!D.settings.sound)return;
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [523.25,659.25,783.99].forEach((freq,idx)=>{
+      const osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type='sine';osc.frequency.value=freq;
+      g.gain.setValueAtTime(0.001,ctx.currentTime+idx*0.18);
+      g.gain.exponentialRampToValueAtTime(0.2,ctx.currentTime+idx*0.18+0.04);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+idx*0.18+0.45);
+      osc.connect(g);g.connect(ctx.destination);
+      osc.start(ctx.currentTime+idx*0.18);osc.stop(ctx.currentTime+idx*0.18+0.46);
+    });
+  }catch(e){}
+}
+
+/* ================= NOTIFICATIONS ENGINE ================= */
+function notifSupported(){return ('Notification' in window);}
+function requestNotifPerm(){
+  if(!notifSupported()){
+    alert(L('ឧបករណ៍នេះនឹងប្រើការរំលឹកក្នុងកម្មវិធី និងសំឡេងជំនួស។','This device will use in-app banners and chime alerts.'));
+    return;
+  }
+  Notification.requestPermission().then(p=>{
+    save();registerOfflinePWA();
+render();
+    if(p==='granted')testNotification();
+  });
+}
+function testNotification(){
+  const title=L('🔔 ថែទាំទឹកនោមផ្អែម','🔔 Diabetes Care Reminder');
+  const body=L('ប្រព័ន្ធរំលឹកដំណើរការល្អ! សូមកុំភ្លេចពិនិត្យសុខភាពប្រចាំថ្ងៃ។','Notifications are active! Remember your daily health check.');
+  showInAppBanner(title,body,'home');
+  playChime();
+  if(notifSupported()&&Notification.permission==='granted'){
+    try{new Notification(title,{body:body});}catch(e){}
+  }
+}
+function showInAppBanner(title,body,targetPage){
+  const el=$('inAppNotif');
+  if(!el)return;
+  el.innerHTML='<div class="notif-banner"><div onclick="go(\''+(targetPage||'home')+'\');$(\'inAppNotif\').innerHTML=\'\'" style="cursor:pointer;flex:1"><b>'+esc(title)+'</b><div style="font-size:14px;opacity:.92;margin-top:2px">'+esc(body)+'</div></div><button class="small" onclick="$(\'inAppNotif\').innerHTML=\'\'">✕</button></div>';
+  setTimeout(()=>{if($('inAppNotif'))$('inAppNotif').innerHTML='';},15000);
+}
+function checkReminders(){
+  const d=new Date();
+  const hhmm=pad(d.getHours())+':'+pad(d.getMinutes());
+  const td=fmt(d);
+  // 1. Custom & Daily Reminders
+  D.reminders.forEach(r=>{
+    if(!r.on)return;
+    const key=td+'_'+r.id+'_'+hhmm;
+    if(r.time===hhmm && D.settings.lastNotifKey!==key){
+      D.settings.lastNotifKey=key;save();
+      const title=L('⏰ ដល់ម៉ោងរំលឹកហើយ!','⏰ Scheduled Reminder');
+      const body=lang==='km'?r.titleKm:(r.titleEn||r.titleKm);
+      showInAppBanner(title,body,r.type||'home');
+      playChime();
+      if(notifSupported()&&Notification.permission==='granted'){
+        try{new Notification(title,{body:body});}catch(e){}
+      }
+    }
+  });
+  // 2. Medicine Schedule Reminders
+  D.meds.forEach(m=>{
+    if(!m.time)return;
+    const key=td+'_med_'+m.id+'_'+hhmm;
+    const alreadyTaken=D.medLog.some(l=>l.medId===m.id&&l.date===td);
+    if(m.time===hhmm && !alreadyTaken && D.settings.lastNotifKey!==key){
+      D.settings.lastNotifKey=key;save();
+      const title=L('💊 ដល់ម៉ោងលេបថ្នាំ៖ ','💊 Time for medicine: ')+m.name;
+      const body=(m.dose?m.dose+' · ':'')+(m.mealTiming||'');
+      showInAppBanner(title,body,'meds');
+      playChime();
+      if(notifSupported()&&Notification.permission==='granted'){
+        try{new Notification(title,{body:body});}catch(e){}
+      }
+    }
+  });
+}
+setInterval(checkReminders,20000);
+
+/* ================= SUGAR STATUS & ANALYTICS ================= */
+function sugarStatus(v,when){
+  v=Number(v);
+  if(v<70)return {c:'bad',km:'ទាបពេក',en:'Too low'};
+  if(when==='fasting'||when==='before'||when==='bed'){
+    if(v<=130)return {c:'ok',km:'ល្អ',en:'Good'};
+    if(v<=180)return {c:'mid',km:'ខ្ពស់បន្តិច',en:'A bit high'};
+    return {c:'bad',km:'ខ្ពស់',en:'High'};
+  }
+  if(v<=180)return {c:'ok',km:'ល្អ',en:'Good'};
+  if(v<=250)return {c:'mid',km:'ខ្ពស់បន្តិច',en:'A bit high'};
+  return {c:'bad',km:'ខ្ពស់',en:'High'};
+}
+function tag(s){return '<span class="tag '+s.c+'">'+(lang==='km'?s.km:s.en)+'</span>'}
+
+function detectSugarPattern(){
+  const sorted=D.sugar.slice().sort(cmpDT);
+  if(sorted.length<3)return null;
+  const last3=sorted.slice(0,3);
+  if(last3.every(x=>x.value<70))return L('⚠️ ជាតិស្ករទាបជាប់ៗគ្នា ៣ ដង! សូមពិគ្រោះជាមួយគ្រូពេទ្យដើម្បីកែសម្រួលកម្រិតថ្នាំ។','⚠️ 3 low readings in a row! Consult your doctor to adjust medicine dose.');
+  if(last3.every(x=>sugarStatus(x.value,x.when).c==='bad'&&x.value>180))return L('⚠️ ជាតិស្ករខ្ពស់ជាប់ៗគ្នា ៣ ដង! សូមពិនិត្យរបបអាហារ ការលេបថ្នាំ និងទាក់ទងគ្រូពេទ្យ។','⚠️ 3 high readings in a row! Check diet, medicine adherence, and contact your doctor.');
+  return null;
+}
+
+function drawLine(canvasId,points,lo,hi){
+  const c=$(canvasId);if(!c||!points.length)return;
+  const w=c.width=Math.max(c.clientWidth*2,320),h=c.height=420,x=c.getContext('2d');
+  x.clearRect(0,0,w,h);
+  const padL=64,padR=24,padT=28,padB=54;
+  const vals=points.map(p=>p.v);
+  const mn=Math.min(...vals,lo||1e9,60)-10,mx=Math.max(...vals,hi||0,200)+15;
+  const px=i=>padL+(w-padL-padR)*(points.length===1?0.5:i/(points.length-1));
+  const py=v=>h-padB-(h-padT-padB)*(v-mn)/(mx-mn);
+
+  // Target zone
+  if(lo&&hi){
+    x.fillStyle='#e8f5e9';
+    x.fillRect(padL,py(hi),w-padL-padR,py(lo)-py(hi));
+  }
+  // Horizontal grid & Y labels
+  x.strokeStyle='#e5e7eb';x.lineWidth=2;x.fillStyle='#4b5563';x.font='20px sans-serif';x.textAlign='right';
+  [70,130,180,250].forEach(lvl=>{
+    if(lvl>=mn&&lvl<=mx){
+      const y=py(lvl);
+      x.beginPath();x.moveTo(padL,y);x.lineTo(w-padR,y);x.stroke();
+      x.fillText(lvl,padL-8,y+6);
+    }
+  });
+  // Line
+  x.strokeStyle='#1565c0';x.lineWidth=5;x.beginPath();
+  points.forEach((p,i)=>{if(i)x.lineTo(px(i),py(p.v));else x.moveTo(px(i),py(p.v))});
+  x.stroke();
+  // Dots & X labels
+  x.textAlign='center';
+  points.forEach((p,i)=>{
+    const cx=px(i),cy=py(p.v);
+    x.fillStyle=p.v<70||p.v>180?'#d32f2f':'#1565c0';
+    x.beginPath();x.arc(cx,cy,8,0,Math.PI*2);x.fill();
+    if(points.length<=8 || i===0 || i===points.length-1 || i%Math.ceil(points.length/5)===0){
+      x.fillStyle='#374151';x.font='18px sans-serif';
+      x.fillText(p.lbl||'',cx,h-16);
+    }
+  });
+}
+
+function exportData(){
+  D.settings.lastBackup=today();save();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
+  a.download='diabetes-care-pro-'+today()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  render();
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(r.result);
+      if(typeof o!=='object'||!o)throw 0;
+      if(!confirm(L('តើអ្នកពិតជាចង់ជំនួសទិន្នន័យបច្ចុប្បន្នដោយឯកសារនេះមែនទេ?','Replace current data with this backup file?')))return;
+      D=o;
+      ['sugar','meds','medLog','food','move','body','checks','feet','reminders'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});
+      if(!D.contacts)D.contacts={doctor:'',phone:'',emergency:''};
+      if(!D.settings)D.settings={sound:true,lastBackup:today(),lastNotifKey:''};
+      save();render();
+      alert(L('ដាក់ទិន្នន័យចូលវិញបានជោគជ័យ!','Data restored successfully!'));
+    }catch(x){alert(L('ឯកសារមិនត្រឹមត្រូវទេ!','Invalid backup file!'))}
+  };
+  r.readAsText(f);
+}
+
+/* ================= FOOD DATABASE ================= */
+const FOODS=`
+🥬|ត្រកួន|Water spinach|ok|សរសៃច្រើន ធ្វើឱ្យស្ករឡើងយឺត មានជាតិដែក|ឆាជាមួយខ្ទឹមស ប្រេងតិច ឬស្ងោរចុចទឹកត្រី|High fiber, slows sugar rise, has iron|Stir-fry with garlic and little oil, or boil
+🥒|ត្រសក់|Cucumber|ok|កាឡូរីទាប ផ្តល់ទឹក ជួយឱ្យឆ្អែត|ហាន់ដាក់សាឡាត់ ឬញ៉ាំឆៅ|Low calorie, hydrating, filling|Slice into salad or eat raw
+🥬|ស្ពៃក្តោប|Cabbage|ok|សរសៃ និងវីតាមីន C ជួយរំលាយអាហារ|ស្ងោរក្នុងសម្ល ឬឆាតិចប្រេង|Fiber and vitamin C aid digestion|Boil in soup or stir-fry lightly
+🥦|ផ្កាខាត់ណាខៀវ|Broccoli|ok|ប្រឆាំងអុកស៊ីតកម្ម ជួយគ្រប់គ្រងស្ករ|ស្ងោរ ៣ នាទី ជ្រលក់ទឹកត្រីតិចៗ|Antioxidants, helps manage sugar|Boil 3 mins, dip lightly
+🥕|ការ៉ុត|Carrot|ok|វីតាមីន A ល្អសម្រាប់ភ្នែក|ហាន់ដាក់សម្ល ឬស្ងោរ ញ៉ាំល្មម|Vitamin A, good for eyes|Add to soup or boil in moderation
+🍆|ត្រប់|Eggplant|ok|សរសៃច្រើន ជួយបន្ថយស្ករ និងខ្លាញ់ឈាម|អាំង ឬស្ងោរ ធ្វើសម្លឬឆាតិចប្រេង|Fiber lowers sugar and blood fats|Grill, boil, or light stir-fry
+🍅|ប៉េងប៉ោះ|Tomato|ok|លីកូពីន ការពារបេះដូង|ដាក់សម្ល ឬហាន់ញ៉ាំជាមួយសាឡាត់|Lycopene protects the heart|Add to soup or salad
+🥬|ស្ពៃចិន|Bok choy|ok|កាល់ស្យូម សរសៃ ស្ករទាប|ឆាជាមួយខ្ទឹមស ឬដាក់សម្ល|Calcium, fiber, low sugar|Stir-fry with garlic or soup
+🍄|យៀរ|Mushroom|ok|ប្រូតេអ៊ីន កាឡូរីទាប ជួយឱ្យឆ្អែត|ឆាជាមួយបន្លែ ឬដាក់សម្ល|Protein, low calorie, filling|Stir-fry with vegetables or soup
+🫛|សណ្តែកកួរ|Long bean|ok|សរសៃ ជួយឱ្យឆ្អែតយូរ|ឆាជាមួយសាច់មាន់ ប្រេងតិច|Fiber keeps you full longer|Stir-fry with chicken, little oil
+🍌|ផ្កាចេក|Banana blossom|ok|សរសៃច្រើន ជួយបន្ថយស្ករ|ធ្វើសាឡាត់ជាមួយបង្គា គ្មានស្ករ|High fiber, helps lower sugar|Salad with shrimp, no sugar
+🌿|ស្លឹកម្រះព្រៅ|Moringa leaves|ok|ធាតុរ៉ែ វីតាមីន ជួយបន្ថយស្ករបន្តិច|ដាក់សម្ល ឬស្ងោរញ៉ាំ|Minerals & vitamins, lowers sugar slightly|Add to soup or boil
+🥗|ល្ហុងខ្ចី|Green papaya|ok|សរសៃ ជួយរំលាយអាហារ|ធ្វើបុកល្ហុង ទុកស្ករចោល|Fiber aids digestion|Green papaya salad without sugar
+🍈|ត្រឡាច|Winter melon|ok|ទឹកច្រើន កាឡូរីទាប ល្អសម្រាប់តម្រងនោម|ស្ងោរសម្លជាមួយសាច់មាន់|Hydrating, low calorie, kidney friendly|Boil in soup with chicken
+🎃|ល្ពៅ|Pumpkin|mid|វីតាមីន A សរសៃ តែមានម្សៅ|ស្ងោរ ១ ចានតូច មិនដាក់ស្ករ|Vitamin A & fiber, starchy|Boil 1 small bowl, no sugar
+🐟|ត្រីអាំង|Grilled fish|ok|ប្រូតេអ៊ីនល្អ អូមេហ្គា៣ ការពារបេះដូង|អាំងជាមួយអំបិលតិច ជ្រលក់ទឹកម្ជូរ|Good protein, omega-3 for heart|Grill with little salt
+🐟|ត្រីចំហុយ|Steamed fish|ok|ប្រូតេអ៊ីន ខ្លាញ់តិច ងាយរំលាយ|ចំហុយជាមួយខ្ញី ខ្ទឹម ១៥ នាទី|Lean protein, easy to digest|Steam with ginger & garlic 15m
+🍲|ត្រីរ៉ស់ស្ងោរ|Snakehead soup|ok|ប្រូតេអ៊ីនជួយឱ្យរបួសជាលឿន|ស្ងោរជាមួយស្លឹកម្ជូរ និងបន្លែ|Protein aids wound healing|Boil with sour leaves & veggies
+🍤|បង្គា|Shrimp|ok|ប្រូតេអ៊ីនខ្ពស់ កាបូអ៊ីដ្រាតទាបខ្លាំង|ស្ងោរ ឬអាំង កុំចៀនប្រេង|High protein, very low carb|Boil or grill, do not fry
+🐔|មាន់ស្ងោរ|Boiled chicken|ok|ប្រូតេអ៊ីន ខ្លាញ់តិចពេលដកស្បែក|ស្ងោរជាមួយខ្ញី ដកស្បែកចេញ|Lean protein without skin|Boil with ginger, remove skin
+🥚|ពងមាន់ស្ងោរ|Boiled egg|ok|ប្រូតេអ៊ីន ឆ្អែតយូរ|ស្ងោរ ១០ នាទី ១-២ ពងក្នុងមួយថ្ងៃ|Protein keeps you full|Boil 10 mins; 1-2 eggs/day
+🧊|តៅហ៊ូ|Tofu|ok|ប្រូតេអ៊ីនបន្លែ ស្ករទាប|ចៀនតិចប្រេង ឬដាក់សម្ល|Plant protein, low sugar|Lightly pan-fry or add to soup
+🫘|សណ្តែកបាយ|Mung beans|ok|សរសៃ ប្រូតេអ៊ីន ស្ករឡើងយឺត|ស្ងោរឱ្យឆ្អិន ដាក់សម្ល មិនដាក់ស្ករ|Fiber & protein, slow sugar rise|Boil soft, no sugar
+🍚|បាយអង្ករក្រហម|Brown rice|ok|ស្ករឡើងយឺតជាងបាយសរ មានសរសៃ|ញ៉ាំ ១ ចានតូច (១ភាគ៤នៃចាន)|Slower sugar rise than white rice|1 small bowl (quarter plate)
+🍚|បាយសរ|White rice|mid|ថាមពល តែស្ករឡើងលឿន|ញ៉ាំមិនលើស ១ ចានតូច ជាមួយបន្លែច្រើន|Energy, fast sugar rise|Max 1 small bowl with lots of veggies
+🥣|បបរ|Rice porridge|mid|ងាយរំលាយ តែស្ករឡើងលឿន|ដាក់ត្រី បន្លែច្រើន អង្ករតិច|Digests fast, spikes sugar|Add fish & veggies, little rice
+🍜|នំបញ្ចុក|Khmer noodles|mid|មានសរសៃ បើដាក់បន្លែច្រើន|ញ៉ាំតិច ដាក់បន្លែច្រើន សម្លតិចអំបិល|Has fiber with lots of veggies|Small portion, heavy on veggies
+🍜|គុយទាវ|Rice noodle soup|mid|ថាមពល ងាយរំលាយ|ញ៉ាំតិច ដាក់បន្លែ កុំដាក់ស្ករ|Fast carbs|Small portion, add veggies, no sugar
+🍠|ដំឡូងជ្វា|Sweet potato|mid|សរសៃ វីតាមីន A|ស្ងោរ ១ ដុំតូច ជំនួសបាយ|Fiber & vitamin A|Boil 1 small piece instead of rice
+🥣|អូត|Oats|ok|ស្ករឡើងយឺត ជួយបន្ថយកូលេស្តេរ៉ុល|ស្ងោរជាមួយទឹក ៥ នាទី មិនដាក់ស្ករ|Slow sugar rise, lowers cholesterol|Cook in water 5m, no sugar
+🍎|ប៉ោម|Apple|mid|សរសៃ ឆ្អែតយូរ|ញ៉ាំទាំងសំបក ១ ផ្លែតូច|Fiber keeps you full|Eat with skin, 1 small fruit
+🍊|ក្រូចថ្លុង|Pomelo|mid|វីតាមីន C ទឹកច្រើន|ញ៉ាំ ២-៣ ចំណិត ក្រោយអាហារ|Vitamin C, hydrating|2-3 segments after meal
+🥑|ប័រ|Avocado|ok|ខ្លាញ់ល្អ ជួយបេះដូង|ញ៉ាំកន្លះផ្លែ|Healthy fats for heart|Eat half a fruit
+🍈|ត្របែក|Guava|ok|វីតាមីន C ច្រើន សរសៃ ស្ករទាប|ញ៉ាំជាមួយសំបក ១ ផ្លែតូច|High vitamin C & fiber, low sugar|Eat with skin, 1 small fruit
+🐉|ផ្លែស្រកានាគ|Dragon fruit|mid|សរសៃ ទឹកច្រើន|ញ៉ាំ ២-៣ ចំណិត|Fiber, hydrating|2-3 slices
+🍌|ចេក|Banana|bad|ផ្អែមខ្លាំង ស្ករឡើងលឿន|បើចង់ញ៉ាំ កន្លះផ្លែម្តងម្កាល|Very sweet, fast sugar spike|Half fruit occasionally at most|អាចធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងលឿន និងពិបាកគ្រប់គ្រង បើញ៉ាំច្រើន ជាពិសេសចេកទុំខ្លាំង។|Can cause a fast blood sugar spike and make glucose control harder if eaten in large amounts, especially very ripe bananas.
+🥭|ស្វាយទុំ|Ripe mango|bad|ស្ករខ្ពស់ខ្លាំង|ជៀស ឬញ៉ាំ ១ ចំណិតតូច|Very high sugar|Avoid or 1 tiny slice|ជាតិស្ករផ្លែឈើខ្ពស់ អាចជំរុញឱ្យជាតិស្ករក្នុងឈាមហក់ឡើងខ្លាំងក្រោយញ៉ាំ និងប៉ះពាល់ការគ្រប់គ្រងទឹកនោមផ្អែម។|High natural fruit sugar can cause a sharp post-meal glucose rise and challenge diabetes control.
+🍈|ទុរេន|Durian|bad|ស្ករ និងកាឡូរីខ្ពស់|ជៀសវាង|High sugar & calories|Avoid|ស្ករ និងកាឡូរីខ្ពស់ខ្លាំង អាចធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងខ្ពស់ ឡើងទម្ងន់ និងប៉ះពាល់សុខភាពបេះដូង/ខ្លាញ់ឈាម។|Very high sugar and calories can spike blood sugar, promote weight gain, and strain heart health and blood lipids.
+🍈|ខ្នុរ / មៀន|Jackfruit / Longan|bad|ផ្អែមខ្លាំង ស្ករឡើងលឿន|ជៀសវាង|Very sweet, rapid spike|Avoid|មានជាតិស្ករខ្ពស់ ងាយធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងលឿន និងរំខានដល់តុល្យភាពជាតិស្ករប្រចាំថ្ងៃ។|High sugar content can push blood sugar up quickly and disrupt daily glucose stability.
+🍲|សម្លម្ជូរគ្រឿង|Sour soup|ok|បន្លែច្រើន ប្រូតេអ៊ីន|ស្ងោរត្រីជាមួយស្លឹកម្ជូរ និងបន្លែ|Lots of veggies & protein|Fish with sour leaves & veggies
+🍲|សម្លកកូរ|Kakor soup|ok|បន្លែ ត្រី សរសៃ|ស្ងោរគ្រឿង បន្លែ មិនដាក់ស្ករ|Veggies, fish, fiber|Simmer herbs & veggies, no sugar
+🍲|អាម៉ុកត្រី|Fish amok|mid|ប្រូតេអ៊ីន តែមានខ្ទិះដូងខ្លាញ់|ញ៉ាំតិច ជាមួយបន្លែ|Protein, fatty coconut cream|Small portion with veggies
+🥩|ឡុកឡាក់|Lok lak|mid|ប្រូតេអ៊ីន តែទឹកជ្រលក់មានស្ករ|ញ៉ាំតិច ជាមួយបន្លែច្រើន កុំដាក់ស្ករ|Protein, sweet sauce|Small portion, lots of veggies
+🧂|ប្រហុក / ទឹកត្រី|Prahok / Fish sauce|bad|អំបិលខ្ពស់ ប៉ះពាល់សម្ពាធឈាម និងតម្រងនោម|ញ៉ាំតិចណាស់ ឬជៀស|Very high salt, raises BP|Tiny amount or avoid|ជាតិអំបិល (សូដ្យូម) ខ្ពស់ខ្លាំង អាចធ្វើឱ្យសម្ពាធឈាមឡើង និងបន្ថែមបន្ទុកដល់តម្រងនោម និងសរសៃឈាម។|Very high sodium can raise blood pressure and put extra strain on the kidneys and blood vessels.
+💧|ទឹកស្អាត|Water|ok|ជួយតម្រងនោម បន្ថយស្ករ|ផឹក ៦-៨ កែវក្នុងមួយថ្ងៃ|Helps kidneys flush sugar|Drink 6-8 glasses/day
+🍵|តែបៃតង / កាហ្វេខ្មៅ|Green tea / Black coffee|ok|គ្មានស្ករ ប្រឆាំងអុកស៊ីតកម្ម|ផឹកមិនដាក់ស្ករ ឬទឹកដោះគោខាប់|No sugar, antioxidants|Drink unsweetened
+🥥|ទឹកដូង|Coconut water|mid|សារធាតុរ៉ែ តែមានស្ករធម្មជាតិ|ផឹកកន្លះកែវ ម្តងម្កាល|Minerals, natural sugar|Half a glass occasionally
+🥤|ភេសជ្ជៈផ្អែម / តែគុជ|Soda / Bubble tea|bad|ស្ករឡើងលឿនខ្លាំង គ្រោះថ្នាក់|ជៀសវាងទាំងស្រុង|Extreme sugar spike|Avoid completely|ស្កររាវស្រូបចូលឈាមលឿនខ្លាំង ធ្វើឱ្យជាតិស្ករហក់ឡើងភ្លាមៗ ឡើងទម្ងន់ និងបង្កហានិភ័យផលវិបាកទឹកនោមផ្អែម។|Liquid sugars absorb rapidly, causing sudden glucose spikes, weight gain, and higher risk of diabetes complications.
+☕|កាហ្វេទឹកដោះគោខាប់|Sweet iced coffee|bad|ស្ករ និងខ្លាញ់ច្រើន|ប្តូរមកកាហ្វេខ្មៅគ្មានស្ករ|Heavy sugar & fat|Switch to unsweetened black coffee|ផ្សំស្ករ និងខ្លាញ់ខ្ពស់ អាចធ្វើឱ្យជាតិស្ករឡើងខ្ពស់ ឡើងទម្ងន់ និងប៉ះពាល់ខ្លាញ់ឈាម/សម្ពាធឈាម។|Combines high sugar and fat, driving blood sugar higher, supporting weight gain, and affecting blood lipids and BP.
+🍟|ម្ហូបចៀន / ខ្លាញ់|Deep fried / Fatty meat|bad|ខ្លាញ់ខ្ពស់ ប៉ះពាល់បេះដូង|ជ្រើសអាំង ស្ងោរ ឬចំហុយជំនួស|High fat, hurts heart|Grill, boil, or steam instead|ខ្លាញ់ និងកាឡូរីខ្ពស់ អាចធ្វើឱ្យឡើងទម្ងន់ ប្រតិកម្មអ៊ីនស៊ុយលីនចុះខ្សោយ និងបង្កហានិភ័យជំងឺបេះដូង/ខ្លាញ់ឈាម។|High fat and calories can contribute to weight gain, reduced insulin sensitivity, and cardiovascular or lipid risks.
+🍜|មីកញ្ចប់ / នំបុ័ងសរ|Instant noodles / White bread|bad|អំបិល និងម្សៅចម្រាញ់ខ្ពស់|ជៀសវាង|High salt & refined starch|Avoid|ម្សៅចម្រាញ់ និងជាតិអំបិលខ្ពស់ ធ្វើឱ្យជាតិស្ករឡើងលឿន និងអាចប៉ះពាល់សម្ពាធឈាម។|Refined starch and high sodium cause rapid blood sugar rises and can affect blood pressure.
+🥬|ស្ពៃតឿ / ស្ពៃក្រញាញ់|Choy sum / Mustard greens|ok|សរសៃខ្ពស់ កាល់ស្យូម និងវីតាមីន K ជួយទប់ស្ករ|ឆាជាមួយខ្ទឹមស ប្រេងតិច ឬស្ងោរដាក់សម្ល|High fiber, calcium & vitamin K help steady sugar|Stir-fry with garlic & little oil or boil in soup
+🥒|ឃ្លោក|Bottle gourd|ok|មានទឹកច្រើន កាឡូរីទាប ជួយឱ្យឆ្អែត និងល្អសម្រាប់តម្រងនោម|ស្ងោរសម្លជាមួយសាច់មាន់គ្មានស្បែក ឬត្រី|High water, low calorie, kidney-friendly|Boil in soup with skinless chicken or fish
+🥒|ប៉េងប៉ោះពណ៌លឿង / តូច|Cherry tomato|ok|ប្រឆាំងអុកស៊ីតកម្ម វីតាមីន C និងកាបូអ៊ីដ្រាតទាប|ហាន់ញ៉ាំជាមួយសាឡាត់ ឬដាក់សម្ល|Antioxidants, vitamin C & low carbs|Eat in salad or add to soup
+🥬|ស្លឹកបាស|Malabar spinach|ok|សរសៃច្រើន រំអិលជួយរំលាយអាហារ និងបន្ថយស្ករ|ស្ងោរសម្លជាមួយបង្គា ឬត្រី មិនដាក់ស្ករ|Rich in fiber & mucilage, helps slow sugar absorption|Boil in soup with shrimp or fish, no sugar
+🌿|ជីអង្កាម / ជីគ្រោះ|Sweet basil / Mint|ok|ក្លិនឈ្ងុយ ជួយរំលាយអាហារ និងកាត់បន្ថយការប្រើអំបិល|ដាក់ក្នុងសម្ល ឬញ៉ាំជាមួយបន្លែស្រស់|Aromatic, aids digestion & cuts salt need|Add to soups or eat raw with meals
+🌿|ជីវ៉ាន់ស៊ុយ|Coriander / Cilantro|ok|ប្រឆាំងអុកស៊ីតកម្ម ជួយបន្ថយការរលាក និងបន្ថែមរសជាតិ|រោយលើសម្ល ឬសាឡាត់មុនលើកចុះ|Antioxidants, anti-inflammatory & adds flavor|Sprinkle on soups or salads before serving
+🌿|ស្លឹកគ្រៃ|Lemongrass|ok|ជួយរំលាយអាហារ និងបន្ថែមក្លិនឈ្ងុយដោយមិនបាច់ប្រើស្ករ|ដាក់ក្នុងសម្លម្ជូរ ស្ងោរ ឬឆាគ្រឿង|Aids digestion & adds flavor without sugar|Use in sour soups, stews, or spice stir-fries
+🌶️|ម្ទេសស្រស់|Fresh chili|ok|កាត់បន្ថយតម្រូវការអំបិល និងជួយមេតាបូលីស|ហាន់ដាក់បន្តិចក្នុងម្ហូប ឬទឹកជ្រលក់គ្មានស្ករ|Helps cut salt use and supports metabolism|Add a little to dishes or sugar-free dips
+🧅|ខ្ទឹមបារាំង|Onion|ok|មានសារធាតុប្រឆាំងអុកស៊ីតកម្ម ជួយគ្រប់គ្រងស្ករបន្តិច|ចិញ្ច្រាំឆាជាមួយបន្លែ ឬដាក់ក្នុងសម្ល|Antioxidants may mildly support sugar control|Sauté with vegetables or add to soups
+🧅|ខ្ទឹមក្រហម|Shallot|ok|ជួយបង្កើនរសជាតិម្ហូបដោយមិនត្រូវការស្ករ|ដាក់ក្នុងសម្ល ឆា ឬអាំងជាមួយត្រី/សាច់|Adds rich flavor without needing sugar|Add to soups, stir-fries, or grilled dishes
+🌱|សណ្តែកបណ្តុះ|Bean sprouts|ok|កាឡូរីទាប សរសៃ វីតាមីន C និងស្រួយឆ្ងាញ់|ឆាភ្លើងខ្លាំងលឿន ឬដាក់ក្នុងសម្ល|Low calorie, fiber & vitamin C|Quick high-heat stir-fry or add to soup
+🌽|ពោតខ្ចី|Baby corn|ok|សរសៃល្អ កាបូអ៊ីដ្រាតទាបជាងពោតទុំ|ឆាជាមួយផ្កាខាត់ណា ឬបន្លែចម្រុះ|Good fiber with lower carbs than mature corn|Stir-fry with broccoli or mixed vegetables
+🎋|ទំពាំងឫស្សី|Bamboo shoots|ok|សរសៃខ្ពស់ កាឡូរីទាប ជួយឱ្យឆ្អែត|ស្ងោរឱ្យឆ្អិនល្អ ដាក់សម្ល ឬឆាប្រេងតិច|High fiber & low calorie for fullness|Boil thoroughly first, then add to soup or light stir-fry
+🥬|ស្ពៃក្តោបក្រហម|Purple cabbage|ok|ប្រឆាំងអុកស៊ីតកម្មខ្ពស់ និងសរសៃច្រើន|ហាន់ស្តើងធ្វើសាឡាត់ ឬឆាប្រេងតិច|High antioxidants and abundant fiber|Shred into salad or lightly stir-fry
+🥕|ឆៃថាវ|Daikon radish|ok|កាឡូរីទាប ជួយរំលាយអាហារ និងស្រូបទឹកបានល្អ|ស្ងោរសម្លជាមួយឆ្អឹងមាន់/ត្រី ឬធ្វើសាឡាត់|Low calorie, aids digestion & hydrating|Boil in soup or grate into fresh salad
+🥒|ត្រសក់ជ្រក់មិនផ្អែម|Unsweetened pickled cucumber|ok|កាឡូរីទាប ប៉ុន្តែគួរប្រយ័ត្នជាតិអំបិល|ញ៉ាំ ១-២ ចំណិតតូចជាគ្រឿងកំដរ|Low calorie, watch sodium if high BP|Eat 1-2 small slices as a side
+🥬|ស្លឹកងប់ / ស្ពៃខ្មៅ|Spinach|ok|ជាតិដែក ម៉ាញ៉េស្យូម និងសរសៃ ជួយប្រតិកម្មអ៊ីនស៊ុយលីន|ឆាជាមួយខ្ទឹមស ឬស្ងោរសម្ល|Iron, magnesium & fiber support insulin sensitivity|Sauté with garlic or boil in soup
+🌿|ជីរណា / ជីរស្លឹកវែង|Sawtooth herb / Culantro|ok|ជួយបង្កើនក្លិនសម្ល ជំនួសការដាក់ស្ករ/ប៊ីចេង|ដាក់ក្នុងសម្លម្ជូរ ឬសម្លកកូរ|Enhances soup aroma without extra sugar/MSG|Add to sour soup or kakor soup
+🫛|សណ្តែកគួរខៀវស្ងោរ|Boiled green long beans|ok|សរសៃខ្ពស់ ធ្វើឱ្យស្ករឡើងយឺត|ស្ងោរ ៣-៤ នាទី ជ្រលក់ទឹកត្រីឆ្អិនតិចៗ|High fiber slows blood sugar rise|Boil 3-4 mins, light dipping sauce
+🎃|មะระ / ម្រះ|Bitter melon|ok|ត្រូវបានគេប្រើញឹកញាប់ក្នុងរបបអាហារគ្រប់គ្រងស្ករ|ឆាពងមាន់ប្រេងតិច ឬស្ងោរសម្លជាមួយត្រី|Traditionally favored in blood sugar meals|Stir-fry with egg & little oil or boil in soup
+🐟|ត្រីសាល់ម៉ុន|Salmon|ok|អូមេហ្គា៣ ខ្ពស់ ជួយការពារសរសៃឈាមបេះដូង|អាំង ឬចំហុយ មិនចៀនជ្រៅក្នុងប្រេង|Rich in omega-3, protects cardiovascular health|Grill or steam; avoid deep-frying
+🐟|ត្រីសាឌីន|Sardine|ok|អូមេហ្គា៣ និងកាល់ស្យូម ប្រូតេអ៊ីនល្អ|អាំង ឬស្ងោរ ជ្រើសប្រភេទអំបិលតិច|Omega-3, calcium & quality protein|Grill or boil; choose low-sodium options
+🦀|ក្តាមស្រែ / ក្តាមសមុទ្រ|Crab|ok|ប្រូតេអ៊ីនខ្ពស់ កាបូអ៊ីដ្រាតទាប|ចំហុយ ឬស្ងោរ ញ៉ាំល្មម (ប្រយ័ត្នកូលេស្តេរ៉ុល)|High protein, low carb; watch cholesterol|Steam or boil; eat in moderation
+🦑|ត្រីមឹក|Squid|ok|ប្រូតេអ៊ីនខ្ពស់ ខ្លាញ់ទាបបើមិនចៀន|ស្ងោរ ឬអាំងជាមួយខ្ញី ខ្ទឹមស|High protein, low fat when not fried|Boil or grill with ginger and garlic
+🐟|ត្រីទូណា|Tuna|ok|ប្រូតេអ៊ីនល្អ និងអូមេហ្គា៣ ជួយបេះដូង|ធ្វើសាឡាត់ត្រីទូណាជាមួយបន្លែស្រស់|Good protein & omega-3 for heart health|Make a salad with fresh vegetables
+🍗|មាន់អាំង|Grilled chicken|ok|ប្រូតេអ៊ីនខ្ពស់ ជួយឱ្យឆ្អែតយូរ ស្ករមិនឡើង|ប្រឡាក់ខ្ទឹមស ម្រេច ដកស្បែកចេញ|High protein keeps you full without sugar spike|Marinate with garlic & pepper, remove skin
+🥩|សាច់គោស្រាល|Lean beef|ok|ប្រូតេអ៊ីន និងជាតិដែក ជួយការពារភាពស្លេកស្លាំង|ហាន់ស្តើងឆាជាមួយបន្លែ ប្រេងតិច|Protein & iron help prevent anemia|Slice thin, stir-fry with veggies & little oil
+🍖|សាច់ជ្រូកគ្មានខ្លាញ់|Lean pork|mid|ប្រូតេអ៊ីន និងវីតាមីន B1 តែគួរកាត់ខ្លាញ់ចេញ|ស្ងោរក្នុងសម្ល ឬអាំង ញ៉ាំកម្រិតមធ្យម|Protein & B1; trim visible fat & moderate portion|Boil in soup or grill; moderate amount
+🦆|សាច់ទា|Duck meat|mid|ប្រូតេអ៊ីនល្អ តែមានខ្លាញ់ច្រើនបើមិនដកស្បែក|ដកស្បែកចេញទាំងអស់ ស្ងោរ ឬអាំង ញ៉ាំតិច|Good protein, fatty if skin is kept|Remove skin completely, boil or grill sparingly
+🥚|ពងក្រួចស្ងោរ|Boiled quail egg|ok|ប្រូតេអ៊ីនខ្ពស់ ងាយញ៉ាំ ជួយឱ្យឆ្អែត|ស្ងោរ ៣-៤ គ្រាប់ មិនដាក់គ្រឿងផ្អែម|High protein, convenient & filling|Boil 3-4 eggs without sweet sauces
+🍗|ថ្លើមមាន់|Chicken liver|mid|ជាតិដែក និងវីតាមីន A ខ្ពស់ តែកូលេស្តេរ៉ុលខ្ពស់|ស្ងោរ ញ៉ាំតិចម្តងម្កាល (កុំញ៉ាំញឹកញាប់ពេក)|High iron & vitamin A, high cholesterol|Boil and eat a small amount occasionally
+🫘|សណ្តែកខ្មៅ|Black beans|ok|សរសៃខ្ពស់ និងប្រូតេអ៊ីន ធ្វើឱ្យស្ករឡើងយឺត|ស្ងោរឱ្យទន់ ដាក់សម្ល ឬសាឡាត់ មិនដាក់ស្ករ|High fiber & protein for slow sugar rise|Boil until soft for soup or salad, no sugar
+🫘|សណ្តែកក្រហម|Red beans|ok|សរសៃល្អ ជួយឱ្យឆ្អែតយូរ|ស្ងោរឱ្យទន់ មិនដាក់ស្ករ ឬទឹកដោះគោខាប់|Good fiber for lasting fullness|Boil until soft; no sugar or sweetened milk
+🫘|សណ្តែកសៀង|Soybeans|ok|ប្រូតេអ៊ីនរុក្ខជាតិ ជួយបន្ថយខ្លាញ់ឈាម|ស្ងោរឱ្យឆ្អិនល្អ ញ៉ាំជាមួយបន្លែ|Plant protein helps lower blood lipids|Boil thoroughly and pair with vegetables
+🥜|សណ្តែកដី|Peanuts|mid|មានខ្លាញ់ល្អ តែកាឡូរីខ្ពស់|ញ៉ាំ ១ ក្តាប់តូច ជ្រើសប្រភេទគ្មានអំបិល|Healthy fats but calorie-dense|Eat 1 small handful, unsalted preferred
+🌾|ឃីនវ៉ា|Quinoa|ok|ប្រូតេអ៊ីន សរសៃខ្ពស់ ស្ករឡើងយឺតជាងបាយសរ|ស្ងោរដូចបាយ ១៥ នាទី ញ៉ាំកម្រិតមធ្យម|Protein, high fiber & slower sugar rise|Cook like rice for 15 mins; moderate portion
+🥔|ដំឡូងបារាំងស្ងោរ|Boiled potato|mid|មានវីតាមីន C តែមានម្សៅខ្ពស់ ស្ករឡើងលឿន|ស្ងោរ ១ ដុំតូច (កុំចៀនបំពង) ញ៉ាំជាមួយបន្លែ|Vitamin C but starchy; raises sugar faster|Boil 1 small piece (do not fry) with veggies
+🍠|ត្រាវស្ងោរ|Boiled taro|mid|មានសរសៃ តែម្សៅខ្ពស់|ស្ងោរ ១ ដុំតូចជំនួសបាយ មិនដាក់ស្ករ|Has fiber but starchy|Boil 1 small piece in place of rice, no sugar
+🌽|ពោតស្ងោរ|Boiled corn|mid|មានសរសៃល្អ ជួយរំលាយអាហារ|ស្ងោរ ១ ដើមតូច ជំនួសបាយមួយផ្នែក|Good fiber aids digestion|Boil 1 small ear as part of carb portion
+🍜|មីស្តើង|Rice vermicelli|mid|ផ្តល់ថាមពល តែស្ករឡើងលឿនបើញ៉ាំច្រើន|ញ៉ាំចំណិតតិច ដាក់បន្លែច្រើន សម្លស្រាល|Quick carbs if eaten in large amounts|Small portion with lots of vegetables & light broth
+🍞|នំបុ័ងគ្រាប់ធញ្ញជាតិ|Whole grain bread|mid|សរសៃច្រើនជាងនំបុ័ងសរ ជួយទប់ស្ករល្អជាង|ញ៉ាំ ១-២ ចំណិត ជាមួយពងមាន់ ឬបន្លែ|More fiber than white bread for steadier sugar|1-2 slices with egg or vegetables
+🍞|នំបុ័ងសរ|White bread|bad|ម្សៅចម្រាញ់ សរសៃតិច ធ្វើឱ្យស្ករឡើងលឿន|ប្តូរមកនំបុ័ងគ្រាប់ធញ្ញជាតិ ឬកាត់បន្ថយ|Refined flour, low fiber, fast sugar spike|Swap for whole grain bread or limit strictly|ម្សៅចម្រាញ់មានសរសៃតិច ងាយធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងលឿន និងឆាប់ឃ្លានវិញ។|Low-fiber refined flour tends to raise blood sugar quickly and leave you hungry sooner.
+🍙|បាយដំណើប|Glutinous rice|bad|ម្សៅស្អិត ធ្វើឱ្យស្ករក្នុងឈាមឡើងលឿនខ្លាំង|ជៀសវាង ឬញ៉ាំតែបន្តិចបំផុតពេលមានឱកាស|Sticky starch causes very sharp sugar spikes|Avoid or eat only a tiny taste occasionally|ម្សៅស្អិតងាយរំលាយ ធ្វើឱ្យជាតិស្ករក្នុងឈាមហក់ឡើងលឿន និងខ្លាំងជាងបាយធម្មតា។|Sticky starch digests quickly and can trigger sharp, rapid blood sugar spikes.
+🍛|បាយឆា|Fried rice|bad|មានប្រេង/ខ្លាញ់ និងម្សៅច្រើន ស្ករឡើងលឿន|ប្តូរមកបាយអង្ករក្រហមជាមួយបន្លែ និងត្រីស្ងោរ|High oil/fat plus fast carbs|Swap for brown rice with veggies & steamed fish|ផ្សំម្សៅ និងប្រេង/ខ្លាញ់ច្រើន អាចធ្វើឱ្យជាតិស្ករឡើង និងបង្កើនកាឡូរី/ខ្លាញ់ប៉ះពាល់សុខភាពបេះដូង។|Combines carbs with extra cooking oil/fat, raising blood sugar and adding calories/fats that affect heart health.
+🍊|ក្រូចពោធិ៍សាត់|Orange|mid|មានវីតាមីន C និងសរសៃ បើញ៉ាំជាផ្លែ|ញ៉ាំជាផ្លែស្រស់ ១ ផ្លែ មិនច្របាច់យកទឹក|Vitamin C & fiber when eaten whole|Eat 1 whole fruit; do not juice
+🍊|ក្រូចសើច|Tangerine|mid|មានវីតាមីន C និងក្លិនឈ្ងុយ|ញ៉ាំ ១ ផ្លែតូច មិនបន្ថែមស្ករ|Vitamin C & fresh aroma|Eat 1 small fruit without added sugar
+🥭|ស្វាយខ្ចី|Green mango|mid|មានជាតិស្ករទាបជាងស្វាយទុំ មានវីតាមីន C|ញ៉ាំតិច មិនជ្រលក់ទឹកត្រីស្ករ ឬអំបិលផ្អែម|Lower sugar than ripe mango, has vitamin C|Eat a small amount; skip sweet/salty sugar dips
+🍐|ជម្ពូ|Rose apple|mid|មានទឹកច្រើន កាឡូរីទាប|ញ៉ាំ ១-២ ផ្លែ ជាអាហារសម្រន់ល្មម|Hydrating & low calorie|Eat 1-2 fruits as a light snack
+🍓|ស្ត្រប៊េរី|Strawberry|ok|មានជាតិស្ករទាប និងសារធាតុប្រឆាំងអុកស៊ីតកម្ម|ញ៉ាំ ១ ក្តាប់ដៃ មិនដាក់ស្ករ|Low sugar & rich in antioxidants|Eat 1 handful with no added sugar
+🍉|ឪឡឹក|Watermelon|mid|មានទឹកច្រើន តែស្ករឡើងលឿនបើញ៉ាំច្រើន|ញ៉ាំតែ ១ ចំណិតតូចប៉ុណ្ណោះ|Hydrating, but can raise sugar fast in large amounts|Limit to 1 small slice only
+🍈|ល្ហុងទុំ|Ripe papaya|mid|ជួយរំលាយអាហារ មានវីតាមីន C|ញ៉ាំ ១ ចំណិតតូច ក្រោយអាហារ|Aids digestion & provides vitamin C|Eat 1 small slice after a meal
+🍐|ផ្លែពែរ|Pear|mid|មានសរសៃច្រើន ធ្វើឱ្យស្ករឡើងយឺតជាង|ញ៉ាំទាំងសំបក ១ ផ្លែតូច|High fiber for a gentler sugar rise|Eat with skin, 1 small pear
+🥝|ផ្លែគីវី|Kiwi|ok|វីតាមីន C ខ្ពស់ និងសរសៃល្អ|ញ៉ាំ ១-២ ផ្លែ ជាផ្លែឈើបង្អែម|High vitamin C & good fiber|Eat 1-2 fruits as dessert
+🫐|ប៊្លូបឺរី|Blueberry|ok|សារធាតុប្រឆាំងអុកស៊ីតកម្មខ្ពស់ និងស្ករទាប|ញ៉ាំ ១ ក្តាប់ដៃ ជាមួយយ៉ាអួរគ្មានស្ករ|High antioxidants & lower sugar|Eat 1 handful, optionally with plain yogurt
+🍎|ទទឹម|Pomegranate|mid|ប្រឆាំងអុកស៊ីតកម្ម តែគួរប្រយ័ត្នបរិមាណស្ករ|ញ៉ាំគ្រាប់ប្រហែល កន្លះកែវតូច|Antioxidants; watch portion due to natural sugar|Eat about half a small cup of seeds
+🍇|ទំពាំងបាយជូរ|Grapes|mid|មានប្រឆាំងអុកស៊ីតកម្ម តែស្ករប្រមូលផ្តុំខ្ពស់|ញ៉ាំតែ ៥-៨ គ្រាប់តូចៗប៉ុណ្ណោះ|Antioxidants, but high sugar per bite|Limit to just 5-8 small grapes
+🍇|ផ្លែឈើក្រៀម|Dried fruit|bad|ស្ករប្រមូលផ្តុំខ្ពស់ខ្លាំង ងាយធ្វើឱ្យស្ករឡើង|ជៀសវាង ឬជ្រើសផ្លែឈើស្រស់វិញ|Very concentrated sugar, easy to overeat|Avoid; choose fresh whole fruit instead|មានស្ករប្រមូលផ្តុំខ្ពស់ក្នុងទំហំតូច ងាយញ៉ាំលើសកម្រិត និងធ្វើឱ្យជាតិស្ករឡើងខ្ពស់។|Concentrated sugar in a small volume makes overeating easy and can push blood sugar high.
+🍯|ស្ករត្នោត|Palm sugar|bad|នៅតែជាស្ករ ធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងខ្ពស់|ជៀសវាង ឬប្រើតិចបំផុតក្នុងការចម្អិន|Still sugar and raises blood sugar|Avoid or use only a tiny amount in cooking|ទោះជាស្ករធម្មជាតិ តែនៅតែបង្កើនជាតិស្ករក្នុងឈាម និងកាឡូរី បើប្រើច្រើន។|Even as a natural sweetener, it still raises blood sugar and adds calories when used in quantity.
+🍯|ទឹកឃ្មុំ|Honey|bad|មានជាតិស្ករខ្ពស់ ធ្វើឱ្យជាតិស្ករឡើងដូចស្ករដែរ|ជៀសវាង ឬប្រឹក្សាគ្រូពេទ្យ|High sugar; raises blood sugar like table sugar|Avoid or ask your doctor|មានជាតិស្ករខ្ពស់ អាចធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងខ្ពស់ ប្រហាក់ប្រហែលនឹងស្ករសដែរ។|High in sugar and can raise blood sugar similarly to table sugar.
+🍛|សម្លការី|Khmer curry|mid|មានរសជាតិឆ្ងាញ់ តែខ្ទិះដូង និងដំឡូងច្រើន|កាត់បន្ថយខ្ទិះដូង ដាក់បន្លែបន្ថែម ញ៉ាំបាយតិច|Tasty, but heavy in coconut cream & potatoes|Use less coconut cream, add more veggies, small rice
+🍢|សាច់អាំងឈើ|Satay skewers|mid|មានប្រូតេអ៊ីន តែទឹកប្រឡាក់ច្រើនផ្អែម|ជ្រើសសាច់គ្មានខ្លាញ់ អាំងកុំឱ្យខ្លោច កាត់ទឹកផ្អែម|Protein source, but marinades are often sweet|Choose lean meat, avoid charring & skip sweet glaze
+🍳|ពងមាន់ចៀន|Fried egg|mid|មានប្រូតេអ៊ីនល្អ តែបន្ថែមកាឡូរីពីប្រេង|ចៀនក្នុងខ្ទះមិនជាប់ ប្រើប្រេងតិចបំផុត|Good protein, extra calories from cooking oil|Use a non-stick pan with minimal oil
+🍳|ពងមាន់ចៀនបន្លែ|Vegetable omelette|ok|ផ្សំប្រូតេអ៊ីន និងសរសៃ ជួយឱ្យឆ្អែត|វាយពងដាក់ប៉េងប៉ោះ ខ្ទឹមស ស្ពៃ ប្រេងតិច|Combines protein & fiber for fullness|Beat eggs with tomato, garlic & greens, light oil
+🍲|សម្លមាន់បន្លែ|Chicken vegetable soup|ok|ប្រូតេអ៊ីន សរសៃ និងទឹក ល្អសម្រាប់សុខភាព|ស្ងោរមាន់ដកស្បែកជាមួយការ៉ុត ស្ពៃ ខ្ញី|Protein, fiber & hydration|Boil skinless chicken with carrot, cabbage & ginger
+🍤|បង្គាអាំងខ្ទឹមស|Garlic prawns|ok|ប្រូតេអ៊ីនខ្ពស់ កាបូអ៊ីដ្រាតទាបខ្លាំង|អាំងជាមួយខ្ទឹមស និងម្រេច ប្រេងតិច|High protein & very low carbs|Grill with garlic, pepper & little oil
+☕|កាហ្វេខ្មៅគ្មានស្ករ|Black coffee|ok|គ្មានស្ករ និងកាឡូរីទាប|ផឹក ១-២ កែវ មិនដាក់ស្ករ ឬទឹកដោះគោខាប់|Zero sugar and very low calorie|Drink 1-2 cups with no sugar or condensed milk
+🧃|ទឹកផ្លែឈើប្រអប់/កំប៉ុង|Packaged fruit juice|bad|ស្ករខ្ពស់ គ្មានសរសៃ ធ្វើឱ្យស្ករឡើងលឿន|ជៀសវាង (ប្រើតែពេលជាតិស្ករទាបបន្ទាន់ <70)|High sugar, no fiber, rapid spike|Avoid (use only for emergency low sugar <70)|មានជាតិស្ករខ្ពស់ និងគ្មានសរសៃ ធ្វើឱ្យជាតិស្ករក្នុងឈាមហក់ឡើងលឿនខ្លាំង។|High sugar without fiber leads to a rapid spike in blood sugar.
+⚡|ភេសជ្ជៈប៉ូវកម្លាំង|Energy drink|bad|មានស្ករ និងកាហ្វេអ៊ីនខ្ពស់ គ្រោះថ្នាក់|ជៀសវាងទាំងស្រុង|High sugar & caffeine; risky for blood sugar|Avoid completely|មានស្ករ និងកាហ្វេអ៊ីនខ្ពស់ អាចធ្វើឱ្យជាតិស្ករឡើង បេះដូងញាប់ ឬរំខានការគ្រប់គ្រងសុខភាពទូទៅ។|High sugar and caffeine can raise blood sugar, speed heart rate, and complicate overall glucose control.
+🍺|ស្រាបៀរ / គ្រឿងស្រវឹង|Beer / Alcohol|bad|អាចធ្វើឱ្យជាតិស្ករធ្លាក់ទាបភ្លាមៗ ឬឡើងខ្ពស់|ជៀសវាង ឬសួរគ្រូពេទ្យជាមុន|Can cause delayed low sugar or blood sugar swings|Avoid or consult your doctor first|អាចបង្កឱ្យជាតិស្ករប្រែប្រួល ឬធ្លាក់ទាបយឺតដោយមិនដឹងខ្លួន (ជាពិសេសបើផឹកពេលពោះទទេ ឬប្រើថ្នាំបញ្ចុះស្ករ/អ៊ីនស៊ុយលីន) និងប៉ះពាល់ថ្លើម។|Can cause blood sugar swings or delayed low blood sugar (especially on an empty stomach or with glucose-lowering meds/insulin) and strain the liver.
+🫒|ប្រេងអូលីវ|Olive oil|ok|ខ្លាញ់ល្អ ជួយការពារសរសៃឈាមបេះដូង|ប្រើប្រហែល ១ ស្លាបព្រាបាយលើសាឡាត់ ឬឆា|Heart-healthy monounsaturated fat|Use ~1 tablespoon on salads or in light cooking
+🌰|គ្រាប់អាល់ម៉ុន|Almonds|ok|មានខ្លាញ់ល្អ សរសៃ និងវីតាមីន E|ញ៉ាំប្រហែល ៧-១០ គ្រាប់ មិនដាក់ស្ករ|Healthy fats, fiber & vitamin E|Eat ~7-10 unsalted nuts
+🌰|គ្រាប់វ៉ាល់ណាត|Walnuts|ok|មានអូមេហ្គា៣ និងខ្លាញ់ល្អសម្រាប់បេះដូង|ញ៉ាំប្រហែល ៤-៥ គ្រាប់|Omega-3 & heart-healthy fats|Eat ~4-5 walnuts
+🎃|គ្រាប់ល្ពៅ|Pumpkin seeds|ok|មានម៉ាញ៉េស្យូម និងសរសៃ ជួយគ្រប់គ្រងស្ករ|ញ៉ាំ ១ ក្តាប់តូច មិនដាក់អំបិលច្រើន|Magnesium & fiber support glucose control|Eat 1 small handful, low salt
+🌱|គ្រាប់ជា|Chia seeds|ok|សរសៃខ្ពស់ ជួយឱ្យស្ករឡើងយឺតជាង|ត្រាំទឹក ១ ស្លាបព្រា ១០ នាទី ដាក់ក្នុងទឹក/យ៉ាអួរ|High fiber slows digestion & sugar rise|Soak 1 tbsp in water 10m; add to water or yogurt
+🧄|ខ្ទឹមស|Garlic|ok|ជួយគាំទ្រសម្ពាធឈាម និងខ្លាញ់ឈាម|ប្រើក្នុងម្ហូបជំនួសការបន្ថែមអំបិល ឬស្ករ|Supports healthy BP & lipids; adds flavor|Use in cooking to reduce salt or sugar
+🫚|ខ្ញី|Ginger|ok|ជួយរំលាយអាហារ និងផ្តល់ភាពកក់ក្តៅ|ដាក់ក្នុងសម្ល ឬឆงជាតែខ្ញីមិនដាក់ស្ករ|Aids digestion & warming|Add to soups or steep as unsweetened ginger tea
+🟡|រមៀត|Turmeric|ok|មានសារធាតុប្រឆាំងការរលាក ប្រើក្នុងម្ហូបបាន|ដាក់ក្នុងសម្ល ឬត្រី/សាច់អាំង|Anti-inflammatory spice for cooking|Add to soups or grilled fish/meat
+🍦|ការ៉េម|Ice cream|bad|មានស្ករ និងខ្លាញ់ឆ្អែតខ្ពស់|ជៀសវាង ឬផ្លាស់ប្តូរមកផ្លែឈើស្រស់|High sugar & saturated fat|Avoid; swap for fresh fruit|មានស្ករ និងខ្លាញ់ឆ្អែតខ្ពស់ ធ្វើឱ្យជាតិស្ករឡើង ឡើងទម្ងន់ និងប៉ះពាល់សុខភាពបេះដូង។|High sugar and saturated fat can raise blood sugar, promote weight gain, and affect heart health.
+🍟|ដំឡូងបំពង|Potato chips|bad|មានម្សៅចម្រាញ់ ខ្លាញ់ និងអំបិលខ្ពស់|ជៀសវាង ជំនួសដោយគ្រាប់ធញ្ញជាតិ ឬបន្លែស្រស់|High starch, fat & sodium|Avoid; choose nuts or raw veggies instead|មានម្សៅចម្រាញ់ ខ្លាញ់ និងអំបិលខ្ពស់ អាចធ្វើឱ្យឡើងទម្ងន់ ឡើងស្ករ និងប៉ះពាល់សម្ពាធឈាម។|High refined starch, fat, and salt can contribute to weight gain, higher glucose, and higher blood pressure.
+🍫|សូកូឡាខ្មៅ|Dark chocolate|mid|មានស្ករតិចជាងសូកូឡាទឹកដោះគោ|ញ៉ាំតែ ១-២ ចំណិតតូចប៉ុណ្ណោះ|Less sugar than milk chocolate|Limit to 1-2 small squares
+🥛|ទឹកដោះគោគ្មានស្ករ|Unsweetened milk|mid|ផ្តល់កាល់ស្យូម និងប្រូតេអ៊ីន តែមានស្ករធម្មជាតិ|ផឹក ១ កែវ ជ្រើសប្រភេទគ្មានស្ករ|Calcium & protein with natural milk sugar|Drink 1 glass of unsweetened milk
+🥛|ទឹកសណ្តែកគ្មានស្ករ|Unsweetened soy milk|ok|ប្រូតេអ៊ីនរុក្ខជាតិ ខ្លាញ់ទាប និងស្ករទាប|ផឹក ១ កែវ ជ្រើសប្រភេទគ្មានស្ករ|Plant protein, low fat & low sugar|Drink 1 glass of unsweetened soy milk
+🥛|យ៉ាអួរគ្មានស្ករ|Plain yogurt|ok|មានប្រូប៊ីអូទិក ជួយរំលាយអាហារ និងពោះវៀន|ញ៉ាំ ១ ពែងតូច ជាមួយផ្លែឈើស្ករទាប|Probiotics support gut health|Eat 1 small cup with low-sugar fruit
+🍲|ស៊ុបត្រី|Fish soup|ok|ប្រូតេអ៊ីន ទឹកក្តៅស្រាលក្រពះ មិនឡើងស្ករ|ស្ងោរត្រីជាមួយខ្ញី និងបន្លែបៃតង|Light protein soup, gentle on stomach|Boil fish with ginger and leafy greens
+🥘|ឆាបន្លែចម្រុះ|Stir-fried vegetables|ok|វីតាមីន និងសរសៃចម្រុះ ជួយឱ្យឆ្អែត|ឆាភ្លើងខ្លាំងលឿន ប្រើប្រេងតិច|Mixed vitamins & fiber for fullness|Quick high-heat stir-fry with little oil
+🍖|ឆ្អឹងជំនីជ្រូកស្ងោរ|Pork rib soup|mid|មានប្រូតេអ៊ីន តែមានខ្លាញ់ពីឆ្អឹងជំនី|ស្ងោរជាមួយបន្លែ និងដកខ្លាញ់អណ្តែតចេញ|Protein, but some fat from ribs|Boil with vegetables and skim excess fat
+🍲|ស្ងោរជ្រក់ត្រី|Sour fish stew|ok|ប្រូតេអ៊ីន និងបន្លែ រសជាតិជូរស្រាល មិនបាច់ស្ករ|ស្ងោរជាមួយស្លឹកម្ជូរ ត្រប់ ឬប៉េងប៉ោះ|Protein & veggies with tangy broth, no sugar|Simmer with sour leaves, eggplant or tomato
+🥗|បុកត្រសក់ / បុកបន្លែ|Cucumber salad|ok|កាឡូរីទាប សរសៃ ជួយឱ្យឆ្អែត|ធ្វើបុកកាត់បន្ថយស្ករ ឬប្រើស្ករជំនួសតិចបំផុត|Low calorie & high fiber|Keep sugar minimal or skip in dressing
+🍲|ស្ងោរម្រះសាច់មាន់|Bitter melon chicken soup|ok|សម្លស្រាល ជួយឱ្យឆ្អែត និងគាំទ្ររបបអាហារ|ស្ងោរម្រះយកគ្រាប់ចេញជាមួយសាច់មាន់ស្ងោរ|Light broth, filling & supports balanced diet|Simmer seeded bitter melon with lean chicken
+🐟|ត្រីឆ្លាត / ត្រីប្រាស្ងោរ|Boiled river fish|ok|ប្រូតេអ៊ីនល្អ ខ្លាញ់ល្មម ងាយរំលាយ|ស្ងោរសម្លម្ជូរ ឬចំហុយដាក់ខ្ញី|Good protein & easy to digest|Simmer in sour soup or steam with ginger
+🥗|សាឡាត់បន្លែស្រស់|Fresh green salad|ok|សរសៃខ្ពស់ ជួយបន្ថយការឡើងស្ករក្រោយបាយ|លាយបន្លែស្រស់ជាមួយក្រូចឆ្មារ និងប្រេងអូលីវ|High fiber helps blunt post-meal sugar rise|Toss greens with fresh lime and olive oil
+🍵|តែក្រូចឆ្មារគ្មានស្ករ|Unsweetened lemon tea|ok|ផ្តល់ទឹក និងវីតាមីន C មិនធ្វើឱ្យស្ករឡើង|ឆงតែជាមួយទឹកក្តៅ ឬទឹកត្រជាក់ ច្របាច់ក្រូចឆ្មារ|Hydrating with vitamin C, no sugar spike|Steep tea in hot or cold water with fresh lime
+🍵|តែផ្កាម្លិះ / តែគ្រីសាន់ធីម៉ាំ|Herbal flower tea|ok|គ្មានស្ករ ជួយសម្រាកអារម្មណ៍|ផឹកមិនដាក់ស្ករ ឬស្ករសិប្បនិមិត្តតាមសមរម្យ|Sugar-free & calming|Drink without added sugar
+🥥|ទឹកដូងខ្ចី|Young coconut water|mid|មានអេឡិចត្រូលីត តែមានស្ករធម្មជាតិ|ផឹកកន្លះកែវម្តងម្កាល មិនផឹកជំនួសទឹកសុទ្ធ|Electrolytes, but contains natural sugar|Drink half a glass occasionally; not a water swap
+🍲|សម្លប្រហើរ|Prahok vegetable stew|mid|មានបន្លែច្រើន តែប្រហុកមានជាតិប្រៃខ្ពស់|ប្រើប្រហុកតិចបំផុត ដាក់បន្លែច្រើន ជៀសវាងបាយច្រើន|Lots of veggies, but prahok is high in salt|Use minimal prahok, plenty of veggies, small rice
+🍖|សាច់អាំងទឹកឃ្មុំ|Sweet glazed grilled meat|bad|មានស្ករ/ទឹកឃ្មុំ និងខ្លាញ់ខ្ពស់ ស្ករឡើងលឿន|ជៀសវាង ឬជ្រើសសាច់អាំងធម្មតាមិនដាក់ទឹកផ្អែម|High sugar glaze & fat spike blood sugar|Avoid; choose plain unsweetened grilled meat|ទឹកជ្រលក់ផ្អែម និងខ្លាញ់អាចធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងខ្ពស់ និងបន្ថែមកាឡូរី/ខ្លាញ់។|Sweet glazes and fats can push blood sugar higher and add extra calories and fat.
+🍩|នំដូណាត់ / នំផ្អែម|Donuts / Sweet pastries|bad|ស្ករ និងម្សៅចម្រាញ់ ខ្លាញ់ខ្ពស់ខ្លាំង|ជៀសវាង|Very high sugar, refined flour & fat|Avoid|ផ្ទុកស្ករ ម្សៅចម្រាញ់ និងខ្លាញ់ច្រើន អាចធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងខ្ពស់ខ្លាំង និងឡើងទម្ងន់។|Packed with sugar, refined flour, and fat, which can cause sharp blood sugar spikes and weight gain.
+🥤|តែក្រូចឆ្មារផ្អែម|Sweetened iced lemon tea|bad|មានស្ករខ្ពស់ ធ្វើឱ្យជាតិស្ករឡើងលឿន|ប្តូរមកតែក្រូចឆ្មារគ្មានស្ករ|High sugar causes rapid glucose rise|Switch to unsweetened lemon tea|ជាតិស្ករខ្ពស់ក្នុងភេសជ្ជៈ ធ្វើឱ្យជាតិស្ករក្នុងឈាមឡើងលឿន និងរំខានការគ្រប់គ្រងជាតិស្ករ។|High drink sugar causes a fast blood sugar rise and makes glucose control harder.
+🧋|ទឹកក្រឡុកផ្លែឈើដាក់ស្ករ|Sugary fruit smoothie|bad|ផ្សំស្ករផ្លែឈើច្រើន + ស្ករថែម ស្ករឡើងលឿន|ជៀសវាង ឬផឹកផ្លែឈើស្រស់កម្រិតតូច|Combines high fruit sugar + added syrup|Avoid or have a small portion of whole fruit|ផ្សំស្ករផ្លែឈើ និងស្ករបន្ថែម ធ្វើឱ្យជាតិស្ករក្នុងឈាមហក់ឡើងលឿន និងខ្ពស់។|Combines fruit sugars with added sugar, leading to a quick and high blood sugar rise.
+`.trim().split('\n').map(l=>l.split('|'));
+
+function foodTag(c){const s={ok:{c:'ok',km:'ញ៉ាំបាន',en:'OK'},mid:{c:'mid',km:'ញ៉ាំតិច',en:'Limit'},bad:{c:'bad',km:'គួរជៀស',en:'Avoid'}}[c];return tag(s)}
+
+/* ================= NAVIGATION ================= */
+const PAGES=['home','sugar','meds','food','move','body','checks','feet','sos','week','notif'];
+const ICON={home:'🏠',sugar:'🩸',meds:'💊',food:'🥗',move:'🚶',body:'⚖️',checks:'📋',feet:'🦶',sos:'🚨',week:'📊',notif:'🔔'};
+let page=localStorage.getItem('page');
+if(PAGES.indexOf(page)<0)page='home';
+function go(p){stopSpeak();page=p;localStorage.setItem('page',p);render();window.scrollTo(0,0)}
+
+function speakBtnHtml(text){
+  return '<button class="speak-btn" onclick="speakText(\''+esc(text).replace(/'/g,"\\'")+'\',this)">'+t('listen')+'</button>';
+}
+
+let pinUnlocked=!D.settings.pin, pinEntry='';
+function renderPinLock(){
+  const el=$('pinLockScreen');if(!el)return;
+  if(!D.settings.pin || pinUnlocked){el.innerHTML='';return;}
+  const dots=[0,1,2,3].map(i=>'<div class="pin-dot '+(i<pinEntry.length?'on':'')+'"></div>').join('');
+  const keys=['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>{
+    let act="pressPin('"+k+"')";
+    if(k==='⌫')act="backPin()";
+    if(k==='✓')act="submitPin()";
+    return '<button type="button" class="pin-key" onclick="'+act+'">'+k+'</button>';
+  }).join('');
+  el.innerHTML='<div class="pin-overlay"><div class="pin-box"><div style="font-size:38px">🔒</div><h2 style="margin:6px 0 4px;color:#fff">'+L('បញ្ចូលកូដ PIN ៤ ខ្ទង់','Enter 4-Digit PIN')+'</h2><div style="font-size:14px;opacity:.9">'+L('ដើម្បីការពារទិន្នន័យសុខភាពផ្ទាល់ខ្លួន','Protect personal health data')+'</div><div class="pin-dots">'+dots+'</div><div class="pin-pad">'+keys+'</div></div></div>';
+}
+function pressPin(d){if(pinEntry.length<4){pinEntry+=d;renderPinLock();if(pinEntry.length===4)setTimeout(submitPin,120);}}
+function backPin(){pinEntry=pinEntry.slice(0,-1);renderPinLock();}
+function submitPin(){
+  if(pinEntry===D.settings.pin){pinUnlocked=true;pinEntry='';renderPinLock();}
+  else{pinEntry='';renderPinLock();alert(L('កូដ PIN មិនត្រឹមត្រូវទេ!','Incorrect PIN!'));}
+}
+function setPinCode(){
+  const p=(val('pinInput')||'').trim();
+  if(p && !/^\d{4}$/.test(p)){alert(L('សូមវាយលេខ ៤ ខ្ទង់','Enter 4 digits'));return;}
+  D.settings.pin=p;pinUnlocked=true;pinEntry='';save();render();
+  alert(p?L('បានកំណត់កូដ PIN រួចរាល់!','PIN set!'):L('បានលុបកូដ PIN ចេញ។','PIN removed.'));
+}
+function toggleSeniorMode(v){D.settings.senior=!!v;save();render();}
+
+function render(){
+  document.documentElement.lang=lang;
+  document.body.classList.toggle('senior-mode',!!D.settings.senior);
+  renderPinLock();
+  $('title').textContent=t('app');
+  $('langBtn').textContent=lang==='km'?'EN':'ខ្មែរ';
+  const activeNotifs=D.reminders.filter(r=>r.on).length+D.meds.length;
+  $('notifTopBtn').innerHTML='🔔 <span style="font-size:12px">'+activeNotifs+'</span>';
+  $('nav').innerHTML=PAGES.map(p=>'<button class="'+(p===page?'on':'')+'" onclick="go(\''+p+'\')"><span>'+ICON[p]+'</span>'+t(p)+'</button>').join('');
+  const fn=PAGE_FN[page]||page_home;
+  $('app').innerHTML=fn();
+  if(AFTER[page])AFTER[page]();
+}
+
+/* ================= 1. HOME PAGE ================= */
+function page_home(){
+  const td=today(),s=D.sugar.filter(x=>x.date===td);
+  const last=D.sugar.slice().sort(cmpDT)[0];
+  const meds=D.meds.length,taken=new Set(D.medLog.filter(x=>x.date===td).map(x=>x.medId)).size;
+  const mv=D.move.filter(x=>x.date===td).reduce((a,x)=>a+Number(x.min||0),0);
+  const footDone=D.feet.some(x=>x.date===td);
+  const pat=detectSugarPattern();
+
+  let alertBox='';
+  if(last){
+    const st=sugarStatus(last.value,last.when);
+    if(st.c==='bad'){
+      alertBox='<div class="alert"><b>'+L('⚠️ ប្រកាសអាសន្ន៖ ជាតិស្ករចុងក្រោយ ','⚠️ Alert: Last sugar reading ')+last.value+' mg/dL ('+(lang==='km'?st.km:st.en)+')</b><br>'
+        +L('សូមចុចមើលទំព័រអាសន្នភ្លាម ហើយទាក់ទងគ្រូពេទ្យ បើមានរោគសញ្ញាខុសប្រក្រតី។','Open Emergency page immediately and contact the doctor if symptoms appear.')
+        +'<div style="margin-top:8px"><button class="small del-btn" onclick="go(\'sos\')">🚨 '+L('បើកទំព័រអាសន្ន','Open Emergency')+'</button></div></div>';
+    }
+  }
+  if(pat)alertBox+='<div class="warn-box"><b>'+pat+'</b></div>';
+
+  // Backup reminder if > 7 days
+  let backupWarn='';
+  if(!D.settings.lastBackup || monthsBetween(D.settings.lastBackup,td)>0.25){
+    if(D.sugar.length+D.meds.length>0){
+      backupWarn='<div class="warn-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>💾 '+L('គួរទាញយកឯកសារបម្រុងទុក (Backup) ដើម្បីការពារការបាត់ទិន្នន័យ។','Download a backup file to keep your records safe.')+'</span><button class="small ok-btn" onclick="exportData()">Backup</button></div>';
+    }
+  }
+
+  const guideTxt=L('ការរំលឹកប្រចាំថ្ងៃ៖ ១. វាស់ជាតិស្ករពេលព្រឹកមុនបាយ។ ២. លេបថ្នាំឱ្យទៀងម៉ោង។ ៣. ដើរហាត់ប្រាណ ៣០ នាទី។ ៤. ពិនិត្យបាតជើងរាល់ល្ងាច។ ៥. ផឹកទឹកស្អាត ៦ ទៅ ៨ កែវ។',
+    'Daily reminders: 1. Check fasting sugar in the morning. 2. Take medicine on time. 3. Walk 30 minutes. 4. Check feet every evening. 5. Drink 6 to 8 glasses of water.');
+
+  return alertBox+backupWarn
+   +'<div class="card"><div class="card-hdr"><h2>📅 '+t('today')+' · '+td+'</h2><button class="small" onclick="go(\'notif\')">🔔 '+L('កំណត់ម៉ោងរំលឹក','Set Reminders')+'</button></div>'
+   +'<div class="grid">'
+   +'<div class="stat '+(last&&sugarStatus(last.value,last.when).c==='bad'?'red':'')+'" onclick="go(\'sugar\')" style="cursor:pointer"><small>'+L('ជាតិស្ករចុងក្រោយ','Last sugar')+'</small><div class="big">'+(last?last.value:'-')+'</div>'+(last?tag(sugarStatus(last.value,last.when)):'<span class="muted">mg/dL</span>')+'</div>'
+   +'<div class="stat blue" onclick="go(\'meds\')" style="cursor:pointer"><small>'+L('ថ្នាំបានលេបថ្ងៃនេះ','Medicine today')+'</small><div class="big">'+taken+'/'+meds+'</div><span class="muted">'+(meds&&taken===meds?L('គ្រប់ហើយ ✓','All taken ✓'):L('ចុចដើម្បីកត់ត្រា','Tap to log'))+'</span></div>'
+   +'<div class="stat" onclick="go(\'move\')" style="cursor:pointer"><small>'+L('ហាត់ប្រាណ (នាទី)','Exercise (min)')+'</small><div class="big">'+mv+'</div><span class="muted">'+L('គោលដៅ ៣០ នាទី','Goal: 30 min')+'</span></div>'
+   +'<div class="stat '+(footDone?'':'amber')+'" onclick="go(\'feet\')" style="cursor:pointer"><small>'+L('ពិនិត្យជើងថ្ងៃនេះ','Foot check today')+'</small><div class="big">'+(footDone?'✓':'!')+'</div><span class="muted">'+(footDone?L('រួចរាល់ហើយ','Checked'):L('មិនទាន់ពិនិត្យ','Not yet'))+'</span></div>'
+   +'</div></div>'
+   +'<div class="card"><div class="card-hdr"><h2>📋 '+L('ការណែនាំប្រចាំថ្ងៃ','Daily Checklist')+'</h2>'+speakBtnHtml(guideTxt)+'</div>'
+   +'<div style="font-size:16px;color:#1f2937">'
+   +L('១. វាស់ជាតិស្ករពេលព្រឹកមុនបាយ<br>២. លេបថ្នាំ ឬចាក់អ៊ីនស៊ុយលីនតាមម៉ោង<br>៣. ដើរហាត់ប្រាណ ៣០ នាទី (ល្អបំផុតក្រោយបាយ)<br>៤. ពិនិត្យជើង និងចន្លោះម្រាមរាល់ល្ងាច<br>៥. ផឹកទឹកស្អាត ៦-៨ កែវក្នុងមួយថ្ងៃ',
+      '1. Check fasting blood sugar in the morning<br>2. Take medicine or insulin on schedule<br>3. Walk 30 minutes (best after meals)<br>4. Inspect feet and between toes every evening<br>5. Drink 6-8 glasses of clean water daily')
+   +'</div></div>'
+   +'<div class="card"><h2>💾 '+L('ការគ្រប់គ្រងទិន្នន័យ','Data & Backup')+'</h2>'
+   +'<div class="muted" style="margin-bottom:8px">'+L('ទិន្នន័យរក្សាទុកក្នុងទូរស័ព្ទនេះដោយផ្ទាល់។ ទាញយកទុកបម្រុងដើម្បីកុំឱ្យបាត់បង់។','Data is stored locally on this device. Download a backup regularly.')+'</div>'
+   +'<button class="main" onclick="exportData()">⬇️ '+t('backup')+'</button>'
+   +'<label>⬆️ '+t('restore')+'</label><input type="file" accept=".json,application/json" onchange="importData(event)"></div>'
+   +'<div class="card muted" style="font-size:13px">'+L('⚕️ កម្មវិធីនេះជាជំនួយកត់ត្រា និងតាមដានសុខភាពប៉ុណ្ណោះ មិនអាចជំនួសការពិនិត្យ និងវេជ្ជបញ្ជារបស់គ្រូពេទ្យបានទេ។','⚕️ This app is for tracking and educational support only and does not replace professional medical advice.')+'</div>';
+}
+
+/* ================= 2. SUGAR PAGE ================= */
+const WHEN={fasting:['ពេលព្រឹក មុនបាយ','Fasting (morning)'],before:['មុនបាយ','Before meal'],after:['ក្រោយបាយ ២ ម៉ោង','2 hours after meal'],bed:['មុនគេង','Bedtime']};
+function page_sugar(){
+  const rows=D.sugar.slice().sort(cmpDT).slice(0,40);
+  const fastList=D.sugar.filter(x=>x.when==='fasting'||x.when==='before');
+  const afterList=D.sugar.filter(x=>x.when==='after');
+  const avgFast=fastList.length?Math.round(fastList.reduce((a,x)=>a+x.value,0)/fastList.length):'-';
+  const avgAfter=afterList.length?Math.round(afterList.reduce((a,x)=>a+x.value,0)/afterList.length):'-';
+
+  return '<div class="card"><h2>🩸 '+L('កត់ត្រាជាតិស្ករក្នុងឈាម','Log Blood Sugar')+'</h2>'
+   +'<label>'+L('តម្លៃជាតិស្ករ (mg/dL)','Blood Sugar Value (mg/dL)')+'</label><input id="sv" type="number" inputmode="decimal" placeholder="115">'
+   +'<label>'+L('ពេលវាស់','When measured')+'</label><select id="sw">'+Object.keys(WHEN).map(k=>'<option value="'+k+'">'+L(WHEN[k][0],WHEN[k][1])+'</option>').join('')+'</select>'
+   +'<div class="grid"><div><label>'+t('date')+'</label><input id="sd" type="date" value="'+today()+'"></div><div><label>'+t('time')+'</label><input id="st" type="time" value="'+nowT()+'"></div></div>'
+   +'<label>'+t('note')+'</label><input id="sn" placeholder="'+L('ឧ. ក្រោយញ៉ាំបាយសរ ១ ចាន','e.g. After 1 bowl of rice')+'">'
+   +'<button class="main" onclick="addSugar()">'+t('save')+'</button>'
+   +'<div class="muted" style="margin-top:8px">'+L('គោលដៅទូទៅ៖ មុនបាយ ៨០-១៣០ mg/dL · ក្រោយបាយ ២ ម៉ោង ក្រោម ១៨០ mg/dL។','General adult target: Before meal 80-130 mg/dL · 2h after meal under 180 mg/dL.')+'</div></div>'
+   +'<div class="card"><h2>📈 '+L('ការវិភាគ និងក្រាហ្វនិន្នាការ','Analytics & Trend')+'</h2>'
+   +'<div class="grid" style="margin-bottom:10px">'
+   +'<div class="stat"><small>'+L('មធ្យម មុនបាយ','Avg Before Meal')+'</small><div class="big">'+avgFast+'</div><span class="muted">mg/dL</span></div>'
+   +'<div class="stat blue"><small>'+L('មធ្យម ក្រោយបាយ','Avg After Meal')+'</small><div class="big">'+avgAfter+'</div><span class="muted">mg/dL</span></div>'
+   +'</div>'
+   +'<canvas id="cv"></canvas>'
+   +'<div class="muted" style="text-align:center;margin-top:4px">'+L('តំបន់ពណ៌បៃតង = គោលដៅមុនបាយ (៨០-១៣០)','Green zone = Fasting/Before meal target (80-130)')+'</div></div>'
+   +(D.hypoLog.length?'<div class="card"><h2>🚨 '+L('កំណត់ហេតុជាតិស្ករទាប (<70 mg/dL)','Low Sugar Log (<70 mg/dL)')+'</h2>'+D.hypoLog.slice().sort(cmpDT).slice(0,10).map(h=>'<div class="row"><div><b>'+h.value+' mg/dL</b> · <span style="color:var(--r2)">'+esc(h.cause||L('មិនបានបញ្ជាក់មូលហេតុ','No cause'))+'</span><br><span class="muted">'+h.date+' '+h.time+'</span></div><button class="small del-btn" onclick="removeItem(\'hypoLog\',\''+h.id+'\')">✕</button></div>').join('')+'</div>':'')+'<div class="card"><h2>📜 '+L('ប្រវត្តិវាស់ជាតិស្ករ','History')+'</h2>'
+   +(rows.length?rows.map(r=>'<div class="row"><div><b>'+r.value+'</b> mg/dL · '+tag(sugarStatus(r.value,r.when))+'<br><span class="muted">'+r.date+' '+r.time+' · '+esc(WHEN[r.when]?L(WHEN[r.when][0],WHEN[r.when][1]):r.when)+(r.note?' · '+esc(r.note):'')+'</span></div><button class="small del-btn" onclick="removeItem(\'sugar\',\''+r.id+'\')">✕</button></div>').join(''):'<div class="muted">'+t('empty')+'</div>')+'</div>';
+}
+function addSugar(){
+  const v=val('sv');if(!v||isNaN(Number(v)))return;
+  const num=Number(v);
+  const dt=val('sd')||today(),tm=val('st')||nowT();
+  D.sugar.push({id:uid(),value:num,when:val('sw'),date:dt,time:tm,note:val('sn')});
+  if(num<70){const cause=prompt(L('មូលហេតុជាតិស្ករទាប (ឧ. រំលងបាយ លេបថ្នាំលើស ឬហាត់ប្រាណ)?','Cause for low sugar (e.g. skipped meal, extra dose, exercise)?'),'')||'';D.hypoLog.push({id:uid(),date:dt,time:tm,value:num,cause:cause});}
+  save();render();
+  if(num<70){
+    const msg=L('ជាតិស្ករទាបពេក! ផឹកទឹកផ្លែឈើ ឬទឹកស្ករកន្លះកែវភ្លាម ហើយរង់ចាំ ១៥ នាទី។','Sugar too low! Drink half a glass of juice or sugar water now and wait 15 minutes.');
+    speakText(msg);
+    alert('🚨 '+msg);
+  }else if(num>250){
+    const msg=L('ជាតិស្ករខ្ពស់ខ្លាំង! ផឹកទឹកស្អាតឱ្យច្រើន ហើយពិនិត្យរោគសញ្ញានៅទំព័រអាសន្ន។','Very high sugar! Drink plenty of water and check Emergency symptoms.');
+    speakText(msg);
+  }
+}
+function after_sugar(){
+  const pts=D.sugar.slice().sort((a,b)=>cmpDT(b,a)).slice(-20).map(x=>({v:x.value,lbl:x.date.slice(5)}));
+  drawLine('cv',pts,80,130);
+}
+
+/* ================= 3. MEDICINE PAGE ================= */
+const MEDS=[
+  ['ថ្នាំគ្រាប់បញ្ចុះជាតិស្ករ','Oral Tablets',['Metformin','Glimepiride','Gliclazide','Glibenclamide','Glipizide','Pioglitazone','Sitagliptin','Vildagliptin','Linagliptin','Empagliflozin','Dapagliflozin','Acarbose','Metformin + Sitagliptin']],
+  ['ថ្នាំចាក់ (មិនមែនអ៊ីនស៊ុយលីន)','Non-insulin Injections',['Liraglutide','Semaglutide']],
+  ['អ៊ីនស៊ុយលីន','Insulin',['Insulin glargine (Lantus)','Insulin aspart (NovoRapid)','Insulin regular (Actrapid)','Insulin NPH (Insulatard)','Insulin 30/70 (Mixtard)']],
+  ['ថ្នាំជំនួយបេះដូង/សម្ពាធ','Other Common',['Aspirin','Atorvastatin','Amlodipine','Losartan']]
+];
+function page_meds(){
+  const td=today();
+  const list=D.meds.slice().sort((a,b)=>a.time<b.time?-1:1).map(m=>{
+    const done=D.medLog.some(l=>l.medId===m.id&&l.date===td);
+    const lowStock=(m.stock!==''&&m.stock!=null&&Number(m.stock)<=5);
+    return '<div class="row"><div><b>💊 '+esc(m.name)+'</b> '+(lowStock?'<span class="tag bad">'+L('ជិតអស់ ('+m.stock+')','Low ('+m.stock+')')+'</span>':'')
+      +'<br><span class="muted">⏰ '+esc(m.time)+' · '+esc(m.dose||'')+(m.mealTiming?' · '+esc(m.mealTiming):'')+(m.stock!==''&&m.stock!=null?' · '+L('នៅសល់ ','Left ')+m.stock:'')+'</span></div>'
+      +'<div style="display:flex;gap:6px;align-items:center">'
+      +(done?'<span class="tag ok">'+L('បានលេប ✓','Taken ✓')+'</span>':'<button class="small ok-btn" onclick="takeMed(\''+m.id+'\')">'+L('លេបរួច','Take')+'</button>')
+      +'<button class="small del-btn" onclick="removeItem(\'meds\',\''+m.id+'\')">✕</button></div></div>';
+  }).join('');
+
+  const opts='<option value="">'+L('— ជ្រើសរើសឈ្មោះថ្នាំ —','— Choose medicine —')+'</option>'+MEDS.map(g=>'<optgroup label="'+L(g[0],g[1])+'">'+g[2].map(n=>'<option>'+n+'</option>').join('')+'</optgroup>').join('');
+  return '<div class="card"><div class="card-hdr"><h2>💊 '+L('កាលវិភាគថ្នាំប្រចាំថ្ងៃ','Daily Medicine Schedule')+'</h2><button class="small" onclick="go(\'notif\')">🔔 '+L('សំឡេងរំលឹក','Alert Sound')+'</button></div>'
+   +(list||'<div class="muted">'+t('empty')+'</div>')+'</div>'
+   +'<div class="card"><h2>➕ '+L('បន្ថែមថ្នាំថ្មី','Add Medicine')+'</h2>'
+   +'<label>'+L('ជ្រើសរើសឈ្មោះថ្នាំ ឬ អ៊ីនស៊ុយលីន','Select medicine or insulin')+'</label><select id="mnSel">'+opts+'</select>'
+   +'<label>'+L('ឬវាយឈ្មោះថ្នាំផ្សេង','Or type custom name')+'</label><input id="mn" placeholder="Metformin 500mg">'
+   +'<div class="grid"><div><label>'+L('កម្រិតប្រើ','Dose')+'</label><input id="md" placeholder="1 គ្រាប់ / 10 units"></div><div><label>'+t('time')+' (Notification)</label><input id="mt" type="time" value="07:30"></div></div>'
+   +'<div class="grid"><div><label>'+L('ពេលញ៉ាំអាហារ','Meal timing')+'</label><select id="mmt"><option>'+L('ក្រោយបាយភ្លាម','Right after meal')+'</option><option>'+L('មុនបាយ ១៥-៣០ នាទី','15-30m before meal')+'</option><option>'+L('មុនគេង','Bedtime')+'</option><option>'+L('ពេលណាក៏បាន','Anytime')+'</option></select></div>'
+   +'<div><label>'+L('ចំនួនថ្នាំនៅសល់ (គ្រាប់/ដប)','Stock remaining')+'</label><input id="mst" type="number" inputmode="numeric" placeholder="30"></div></div>'
+   +'<button class="main" onclick="addMed()">'+t('save')+'</button>'
+   +'<div class="muted" style="margin-top:8px">'+L('⏰ កម្មវិធីនឹងលោត Notification រំលឹកដោយស្វ័យប្រវត្តិតាមម៉ោងដែលបានកំណត់។','⏰ App will trigger a notification automatically at the scheduled time.')+'</div></div>';
+}
+function addMed(){
+  const n=(val('mn').trim())||val('mnSel');if(!n)return;
+  D.meds.push({id:uid(),name:n,dose:val('md'),time:val('mt')||'07:30',mealTiming:val('mmt'),stock:val('mst')});
+  save();render();
+}
+function takeMed(id){
+  D.medLog.push({id:uid(),medId:id,date:today(),time:nowT()});
+  const m=D.meds.find(x=>x.id===id);
+  if(m && m.stock!=='' && m.stock!=null && Number(m.stock)>0){m.stock=Number(m.stock)-1;}
+  save();render();
+}
+
+/* ================= 4. FOOD PAGE ================= */
+let foodQ='',foodF='',foodCat='';
+function foodCategory(f){
+  const em=f[0],km=f[1],en=f[2].toLowerCase(),txt=km+' '+en;
+  if(['💧','🍵','🥥','🥤','☕','🧃','⚡','🍺','🧋'].includes(em)||txt.includes('ទឹកដោះគោ')||txt.includes('ទឹកសណ្តែក')||txt.includes('យ៉ាអួរ')||en.includes('tea')||en.includes('coffee')||en.includes('juice')||en.includes('milk')||en.includes('yogurt')||en.includes('water')||en.includes('soda')||en.includes('smoothie')||en.includes('beer')){
+    if(!(km.includes('ត្រី')||km.includes('មាន់')||km.includes('សាច់')||km.includes('បន្លែ')||km.includes('ស្ងោរ')||km.includes('សម្ល')||km.includes('ស៊ុប')))return 'drink';
+  }
+  if(['🍎','🍊','🥑','🍈','🐉','🍌','🥭','🍐','🍓','🍉','🥝','🫐','🍇'].includes(em)||km.includes('ផ្លែ')||km.includes('ក្រូច')||km.includes('ស្វាយ')||km.includes('ទុរេន')||km.includes('ខ្នុរ')||km.includes('មៀន')||km.includes('ចេក')||km.includes('ប៉ោម')||km.includes('ត្របែក')||km.includes('ប័រ')||km.includes('ស្រកានាគ')||km.includes('ស្ត្រប៊េរី')||km.includes('ឪឡឹក')||km.includes('ល្ហុងទុំ')||km.includes('ពែរ')||km.includes('គីវី')||km.includes('ប៊្លូបឺរី')||km.includes('ទទឹម')||km.includes('ទំពាំងបាយជូរ'))return 'fruit';
+  if(['🍲','🍛','🍜','🥣','🍚','🍙','🍢','🍳','🥗','🍞','🥔','🍠','🌽','🌾'].includes(em)||km.includes('សម្ល')||km.includes('អាម៉ុក')||km.includes('ឡុកឡាក់')||km.includes('ស្ងោរ')||km.includes('ស៊ុប')||km.includes('ការី')||km.includes('បុក')||km.includes('សាឡាត់')||km.includes('ឆាបន្លែ')||km.includes('បាយ')||km.includes('បបរ')||km.includes('នំបញ្ចុក')||km.includes('គុយទាវ')||km.includes('មី')||km.includes('នំបុ័ង')||km.includes('ដំឡូង')||km.includes('ត្រាវ')||km.includes('ពោតស្ងោរ')||km.includes('អូត')||km.includes('ឃីនវ៉ា')||km.includes('នំដូណាត់')||km.includes('សាច់អាំងឈើ')||km.includes('សាច់អាំងទឹកឃ្មុំ'))return 'meal';
+  if(km.includes('ត្រី')||km.includes('បង្គា')||km.includes('មាន់')||km.includes('ពង')||km.includes('តៅហ៊ូ')||km.includes('សណ្តែក')||km.includes('ក្តាម')||km.includes('មឹក')||km.includes('សាច់គោ')||km.includes('សាច់ជ្រូក')||km.includes('សាច់ទា')||km.includes('ថ្លើម')||km.includes('គ្រាប់')){
+    if(!km.includes('ពោតខ្ចី'))return 'protein';
+  }
+  return 'veg';
+}
+function onFoodSearch(v){foodQ=v;$('foodList').innerHTML=foodRows()}
+function setFoodFilter(f){foodF=f;render()}
+function setFoodCat(c){foodCat=c;render()}
+function foodRows(){
+  const q=foodQ.toLowerCase();
+  const it=FOODS.filter(f=>(!q||(f[1]+' '+f[2]+' '+f[4]).toLowerCase().includes(q))&&(!foodF||f[3]===foodF)&&(!foodCat||foodCategory(f)===foodCat));
+  return '<div class="muted" style="padding:8px 0">'+it.length+' '+L('មុខ · ចុចលើម្ហូបដើម្បីមើលអត្ថប្រយោជន៍ និងរបៀបធ្វើ','items · tap any food for benefits & preparation')+'</div>'
+   +it.map(f=>{
+     const impKm=f[8]||'', impEn=f[9]||impKm;
+     const impHtml=(f[3]==='bad'&&(impKm||impEn))?'<p style="color:var(--r2)">⚠️ <b>'+L('ផលប៉ះពាល់','Impact')+'</b>: '+(lang==='km'?impKm:impEn)+'</p>':'';
+     return '<details class="fd"><summary><span class="em">'+f[0]+'</span><span class="fn">'+(lang==='km'?f[1]:f[2])+'</span>'+foodTag(f[3])+'</summary><div class="fb"><p>✨ <b>'+L('អត្ថប្រយោជន៍','Benefit')+'</b>: '+(lang==='km'?f[4]:(f[6]||f[4]))+'</p>'+impHtml+'<p>👩‍🍳 <b>'+L('របៀបធ្វើ / ញ៉ាំ','Preparation')+'</b>: '+(lang==='km'?f[5]:(f[7]||f[5]))+'</p></div></details>';
+   }).join('');
+}
+function page_food(){
+  const log=D.food.filter(x=>x.date===today());
+  const plateTxt=L('គោលការណ៍ចានអាហារ៖ ពាក់កណ្តាលចានដាក់បន្លែ។ មួយភាគបួនដាក់ត្រី ឬសាច់គ្មានខ្លាញ់។ មួយភាគបួនដាក់បាយអង្ករក្រហម ឬបាយសរតិច។ ញ៉ាំឱ្យទៀងម៉ោង ៣ ពេល។',
+    'Healthy plate method: Fill half the plate with vegetables, one quarter with fish or lean meat, and one quarter with brown or small portion of white rice. Eat 3 regular meals.');
+  return '<div class="card"><div class="card-hdr"><h2>🍽️ '+L('គោលការណ៍ចានសុខភាព','Healthy Plate Method')+'</h2>'+speakBtnHtml(plateTxt)+'</div>'
+   +'<div class="grid3" style="margin:8px 0">'
+   +'<div class="stat"><div style="font-size:26px">🥬</div><b>1/2 '+L('បន្លែ','Veggies')+'</b><small>'+L('ស្ងោរ ឆា សាឡាត់','Boiled, salad')+'</small></div>'
+   +'<div class="stat blue"><div style="font-size:26px">🐟</div><b>1/4 '+L('ប្រូតេអ៊ីន','Protein')+'</b><small>'+L('ត្រី មាន់ ពង តៅហ៊ូ','Fish, egg, tofu')+'</small></div>'
+   +'<div class="stat amber"><div style="font-size:26px">🍚</div><b>1/4 '+L('ម្សៅ/បាយ','Carbs')+'</b><small>'+L('បាយ ១ ចានតូច','1 small bowl')+'</small></div>'
+   +'</div></div>'
+   +'<div class="card"><h2>🥗 '+L('បញ្ជីមុខម្ហូប និងភេសជ្ជៈ','Food & Drink Guide')+'</h2>'
+   +'<input placeholder="'+L('🔍 វាយឈ្មោះម្ហូប ឧ. ត្រី ត្រកួន ស្វាយ...','🔍 Search food e.g. fish, rice, mango...')+'" value="'+esc(foodQ)+'" oninput="onFoodSearch(this.value)">'
+   +'<div class="chip-bar">'
+   +'<button class="chip '+(foodF===''?'on':'')+'" onclick="setFoodFilter(\'\')">'+L('ទាំងអស់','All')+' ('+FOODS.length+')</button>'
+   +'<button class="chip '+(foodF==='ok'?'on':'')+'" onclick="setFoodFilter(\'ok\')">🟢 '+L('ញ៉ាំបាន','OK')+'</button>'
+   +'<button class="chip '+(foodF==='mid'?'on':'')+'" onclick="setFoodFilter(\'mid\')">🟡 '+L('ញ៉ាំតិច','Limit')+'</button>'
+   +'<button class="chip '+(foodF==='bad'?'on':'')+'" onclick="setFoodFilter(\'bad\')">🔴 '+L('គួរជៀស','Avoid')+'</button>'
+   +'</div><div id="foodList">'+foodRows()+'</div></div>'
+   +'<div class="card"><h2>📝 '+L('កត់ត្រាអាហារថ្ងៃនេះ','Today\'s Meal Log')+'</h2>'
+   +'<label>'+L('ពេលអាហារ','Meal')+'</label><select id="fm"><option>'+L('អាហារពេលព្រឹក','Breakfast')+'</option><option>'+L('អាហារថ្ងៃត្រង់','Lunch')+'</option><option>'+L('អាហារពេលល្ងាច','Dinner')+'</option><option>'+L('អាហារសម្រន់','Snack')+'</option></select>'
+   +'<label>'+L('មុខម្ហូបដែលបានញ៉ាំ','What did you eat?')+'</label><input id="ft" placeholder="'+L('ឧ. សម្លម្ជូរគ្រឿង បាយអង្ករក្រហម','e.g. Sour fish soup, brown rice')+'">'
+   +'<button class="main" onclick="addFood()">'+t('save')+'</button>'
+   +log.map(x=>'<div class="row"><div><b>'+esc(x.meal)+'</b><br><span class="muted">'+esc(x.text)+'</span></div><button class="small del-btn" onclick="removeItem(\'food\',\''+x.id+'\')">✕</button></div>').join('')+'</div>';
+}
+function addFood(){if(!val('ft'))return;D.food.push({id:uid(),date:today(),meal:val('fm'),text:val('ft')});save();render()}
+
+/* ================= 5. EXERCISE PAGE ================= */
+function page_move(){
+  const rows=D.move.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,25);
+  const wk=D.move.filter(x=>x.date>=daysAgo(6)).reduce((a,x)=>a+Number(x.min||0),0);
+  const pct=Math.min(100,Math.round(wk*100/150));
+  return '<div class="card"><h2>🚶 '+L('សកម្មភាពហាត់ប្រាណ','Exercise Tracker')+'</h2>'
+   +'<div class="stat"><small>'+L('សរុប ៧ ថ្ងៃចុងក្រោយ (នាទី)','Last 7 days total (min)')+'</small><div class="big">'+wk+' / 150</div>'
+   +'<div style="background:#c8e6c9;height:10px;border-radius:8px;margin-top:8px;overflow:hidden"><div style="background:var(--g2);height:100%;width:'+pct+'%"></div></div></div>'
+   +'<div class="muted" style="margin-top:8px">'+L('💡 គន្លឹះ៖ ការដើរយឺតៗ ១៥-៣០ នាទី ក្រោយពេលបាយ ជួយទប់ស្ករកុំឱ្យឡើងខ្ពស់ភ្លាមៗ។ បើវិលមុខ ឬឈឺទ្រូង ត្រូវឈប់សម្រាកភ្លាម។','💡 Tip: Walking 15-30 minutes after meals helps prevent sugar spikes. Stop immediately if dizzy or having chest pain.')+'</div></div>'
+   +'<div class="card"><h2>➕ '+L('កត់ត្រាការហាត់ប្រាណ','Log Exercise')+'</h2>'
+   +'<label>'+L('ប្រភេទ','Activity')+'</label><select id="mx"><option>'+L('ដើរ','Walking')+'</option><option>'+L('ជិះកង់','Cycling')+'</option><option>'+L('យូហ្គា / លាតសន្ធឹង','Yoga / Stretching')+'</option><option>'+L('ហែលទឹក','Swimming')+'</option><option>'+L('ធ្វើការងារផ្ទះ/សួន','Housework / Gardening')+'</option></select>'
+   +'<div class="grid"><div><label>'+L('រយៈពេល (នាទី)','Duration (min)')+'</label><input id="mm" type="number" inputmode="numeric" value="30"></div><div><label>'+t('date')+'</label><input id="md2" type="date" value="'+today()+'"></div></div>'
+   +'<button class="main" onclick="addMove()">'+t('save')+'</button></div>'
+   +'<div class="card"><h2>📜 '+L('ប្រវត្តិហាត់ប្រាណ','History')+'</h2>'+(rows.length?rows.map(r=>'<div class="row"><div><b>'+esc(r.type)+'</b> · '+r.min+' '+L('នាទី','min')+'<br><span class="muted">'+r.date+'</span></div><button class="small del-btn" onclick="removeItem(\'move\',\''+r.id+'\')">✕</button></div>').join(''):'<div class="muted">'+t('empty')+'</div>')+'</div>';
+}
+function addMove(){if(!val('mm'))return;D.move.push({id:uid(),type:val('mx'),min:Number(val('mm')),date:val('md2')||today()});save();render()}
+
+/* ================= 6. WEIGHT & BP PAGE ================= */
+function page_body(){
+  const rows=D.body.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,25);
+  return '<div class="card"><h2>⚖️ '+L('ទម្ងន់ និង សម្ពាធឈាម','Weight & Blood Pressure')+'</h2>'
+   +'<label>'+t('date')+'</label><input id="bd" type="date" value="'+today()+'">'
+   +'<label>'+L('ទម្ងន់ (គីឡូក្រាម)','Weight (kg)')+'</label><input id="bw" type="number" inputmode="decimal" placeholder="65.0">'
+   +'<div class="grid"><div><label>'+L('សម្ពាធលើ (Systolic)','Systolic (top)')+'</label><input id="bs" type="number" inputmode="numeric" placeholder="120"></div><div><label>'+L('សម្ពាធក្រោម (Diastolic)','Diastolic (bottom)')+'</label><input id="bt" type="number" inputmode="numeric" placeholder="80"></div></div>'
+   +'<button class="main" onclick="addBody()">'+t('save')+'</button>'
+   +'<div class="muted" style="margin-top:8px">'+L('គោលដៅទូទៅសម្រាប់អ្នកទឹកនោមផ្អែម៖ សម្ពាធឈាមក្រោម ១៣០/៨០ mmHg។','Target for most adults with diabetes: Blood pressure under 130/80 mmHg.')+'</div></div>'
+   +'<div class="card"><h2>📜 '+L('ប្រវត្តិ','History')+'</h2>'+(rows.length?rows.map(r=>{
+      const hi=(Number(r.sys)>=140||Number(r.dia)>=90);
+      const mid=(!hi&&(Number(r.sys)>=130||Number(r.dia)>=80));
+      const st=hi?{c:'bad',km:'ខ្ពស់',en:'High'}:(mid?{c:'mid',km:'លើសបន្តិច',en:'Elevated'}:{c:'ok',km:'ល្អ',en:'Normal'});
+      return '<div class="row"><div><b>'+(r.w||'-')+' kg</b> · '+(r.sys||'-')+'/'+(r.dia||'-')+' mmHg<br><span class="muted">'+r.date+'</span></div><div>'+(r.sys?tag(st):'')+' <button class="small del-btn" onclick="removeItem(\'body\',\''+r.id+'\')">✕</button></div></div>';
+    }).join(''):'<div class="muted">'+t('empty')+'</div>')+'</div>';
+}
+function addBody(){if(!val('bw')&&!val('bs'))return;D.body.push({id:uid(),date:val('bd')||today(),w:val('bw'),sys:val('bs'),dia:val('bt')});save();render()}
+
+/* ================= 7. CHECKUPS PAGE ================= */
+const CHECKS=[
+  ['HbA1c (ជាតិស្ករមធ្យម ៣ ខែ)','HbA1c (3-month average)',3],
+  ['ពិនិត្យភ្នែក (បាតភ្នែក)','Eye exam (retinopathy)',12],
+  ['ពិនិត្យតម្រងនោម (ឈាម និងទឹកនោម)','Kidney test (blood & urine)',12],
+  ['ពិនិត្យជើងដោយគ្រូពេទ្យ','Doctor foot exam',12],
+  ['ខ្លាញ់ក្នុងឈាម (Cholesterol/Lipids)','Cholesterol & lipids',12],
+  ['ពិនិត្យធ្មេញ និងអញ្ចាញ','Dental exam',6],
+  ['ចាក់ថ្នាំបង្ការផ្តាសាយ','Flu vaccine',12]
+];
+function monthsBetween(a,b){return (new Date(b)-new Date(a))/(1000*60*60*24*30.4)}
+function page_checks(){
+  const opts=CHECKS.map((c,i)=>'<option value="'+i+'">'+(lang==='km'?c[0]:c[1])+'</option>').join('');
+  const status=CHECKS.map((c,i)=>{
+    const last=D.checks.filter(x=>Number(x.type)===i&&x.date).sort((a,b)=>a.date<b.date?1:-1)[0];
+    let tg;
+    if(!last)tg=tag({c:'mid',km:'មិនទាន់មាន',en:'No record'});
+    else{const m=monthsBetween(last.date,today());tg=m>c[2]?tag({c:'bad',km:'ហួសកំណត់',en:'Overdue'}):tag({c:'ok',km:'ទាន់ពេល',en:'On time'})}
+    return '<div class="row"><div><b>'+(lang==='km'?c[0]:c[1])+'</b><br><span class="muted">'+L('រៀងរាល់ '+c[2]+' ខែ','Every '+c[2]+' months')+(last?' · '+L('ចុងក្រោយ ','last ')+last.date+(last.result?' ('+esc(last.result)+')':''):'')+'</span></div><div>'+tg+'</div></div>';
+  }).join('');
+  const appts=D.checks.filter(x=>x.next&&x.next>=today()).sort((a,b)=>a.next<b.next?-1:1);
+  return '<div class="card"><h2>📋 '+L('តារាងតាមដានការពិនិត្យសុខភាព','Routine Checkup Tracker')+'</h2>'+status+'</div>'
+   +'<div class="card"><h2>➕ '+L('កត់ត្រាការពិនិត្យ និងថ្ងៃណាត់','Log Checkup & Next Appointment')+'</h2>'
+   +'<label>'+L('ប្រភេទពិនិត្យ','Checkup type')+'</label><select id="ct">'+opts+'</select>'
+   +'<div class="grid"><div><label>'+L('ថ្ងៃបានពិនិត្យ','Date done')+'</label><input id="cd" type="date" value="'+today()+'"></div><div><label>'+L('ថ្ងៃណាត់លើកក្រោយ','Next appointment')+'</label><input id="cn" type="date"></div></div>'
+   +'<label>'+L('លទ្ធផល (ឧ. HbA1c 6.8%)','Result (e.g. HbA1c 6.8%)')+'</label><input id="cr">'
+   +'<button class="main" onclick="addCheck()">'+t('save')+'</button></div>'
+   +(appts.length?'<div class="card"><h2>🗓️ '+L('ការណាត់ជួបខាងមុខ','Upcoming Appointments')+'</h2>'+appts.map(a=>'<div class="row"><div><b>'+a.next+'</b><br><span class="muted">'+(lang==='km'?CHECKS[a.type][0]:CHECKS[a.type][1])+'</span></div><button class="small del-btn" onclick="removeItem(\'checks\',\''+a.id+'\')">✕</button></div>').join('')+'</div>':'');
+}
+function addCheck(){D.checks.push({id:uid(),type:Number(val('ct')),date:val('cd')||today(),result:val('cr'),next:val('cn')});save();render()}
+
+/* ================= 8. FOOT CARE PAGE ================= */
+let selectedZones=[];
+function toggleZone(z){
+  if(selectedZones.includes(z))selectedZones=selectedZones.filter(x=>x!==z);
+  else selectedZones.push(z);
+  document.querySelectorAll('.zbtn').forEach(b=>{
+    if(b.dataset.z===z)b.classList.toggle('on');
+  });
+}
+const TIPS=[
+  ['🛁','ត្រាំ និងលាងជើង','Washing & soaking','លាងក្នុងទឹកក្តៅឧណ្ហៗ ៥-១០ នាទី។ សាកទឹកដោយកែងដៃមុនសិន កុំប្រើទឹកក្តៅពេក ព្រោះជើងអាចបាត់បង់ញាណដឹងកម្តៅ។ ជូតឱ្យស្ងួតជាពិសេសចន្លោះម្រាម។','Wash in lukewarm water 5-10 mins. Test with elbow first, never hot water. Dry thoroughly especially between toes.'],
+  ['🧴','កែងជើងស្ងួត ឬប្រេះ','Dry, cracked heels','លាបក្រែម Urea 10% ឬឡូសិនលើខ្នងជើង និងកែងជើង។ ហាមលាបចន្លោះម្រាមជើង ព្រោះអាចបង្កឱ្យសើម និងដុះផ្សិត។','Apply 10% urea cream or lotion to heels, never between toes to avoid fungal growth.'],
+  ['🩹','របួសតូច ឬពងបែក','Small cuts & blisters','លាងទឹកអំបិលសុទ្ធ បិទបង់ស្អាត ប្តូររាល់ថ្ងៃ។ ហាមជោះពងបែក ឬប្រើអាល់កុលខ្លាំង។ បើក្រហមរាលដាល ហើម ឬមានខ្ទុះ ទៅពេទ្យភ្លាម។','Clean with saline, cover with sterile bandage daily. Never pop blisters. See a doctor immediately if redness spreads or pus appears.'],
+  ['👟','ស្បែកជើង និងស្រោមជើង','Shoes & socks','ហាមដើរជើងទទេ សូម្បីក្នុងផ្ទះ។ ពាក់ស្រោមជើងកប្បាសទន់ មិនតឹង និងឆែកខាងក្នុងស្បែកជើងរកគ្រួស ឬវត្ថុមុតមុនពាក់។','Never walk barefoot, even indoors. Wear soft cotton socks and check inside shoes before wearing.'],
+  ['⚠️','ហាមធ្វើដាច់ខាត','Never do this','ហាមកាត់ ឬកោសក្រិនដោយខ្លួនឯង។ ហាមប្រើថ្នាំបិទក្រិនដែលមានជាតិអាស៊ីត។ ហាមកាត់ក្រចកកោងជ្រៅចូលសាច់ (ត្រូវកាត់ត្រង់ៗ)។','Never cut calluses yourself. No acid corn plasters. Cut nails straight across, never too short.']
+];
+function page_feet(){
+  const td=today(),done=D.feet.some(x=>x.date===td);
+  const rows=D.feet.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,15);
+  const zones=[['L-Toes','ម្រាមជើងឆ្វេង','Left toes'],['L-Sole','បាតជើងឆ្វេង','Left sole'],['L-Heel','កែងជើងឆ្វេង','Left heel'],
+               ['R-Toes','ម្រាមជើងស្តាំ','Right toes'],['R-Sole','បាតជើងស្តាំ','Right sole'],['R-Heel','កែងជើងស្តាំ','Right heel']];
+  const footVoice=L('វិធីថែទាំជើងប្រចាំថ្ងៃ៖ ១. ពិនិត្យបាតជើង និងចន្លោះម្រាមរាល់ល្ងាច។ ២. លាងទឹកឧណ្ហៗ រួចជូតឱ្យស្ងួត។ ៣. លាបឡូសិនលើជើង តែកុំលាបចន្លោះម្រាម។ ៤. ហាមដើរជើងទទេ។',
+    'Daily foot care: 1. Inspect soles and between toes every evening. 2. Wash in lukewarm water and dry well. 3. Apply lotion on feet, not between toes. 4. Never walk barefoot.');
+
+  return '<div class="card"><div class="card-hdr"><h2>🦶 '+L('ពិនិត្យជើងប្រចាំថ្ងៃ','Daily Foot Check')+'</h2>'+speakBtnHtml(footVoice)+'</div>'
+   +(done?'<div class="tag ok" style="margin-bottom:10px">'+L('✓ បានពិនិត្យរួចហើយសម្រាប់ថ្ងៃនេះ','✓ Checked today')+'</div>':'')
+   +'<label>'+L('សភាពជើងថ្ងៃនេះ','Foot condition today')+'</label><select id="fs"><option value="ok">'+L('🟢 ធម្មតា មិនមានរបួស','🟢 Normal, no issues')+'</option><option value="problem">'+L('🔴 មានបញ្ហា (ក្រហម/ពងបែក/របួស/ប្រេះ)','🔴 Problem found (redness/blister/cut)')+'</option></select>'
+   +'<label>'+L('សម្គាល់ទីតាំងមានបញ្ហា (បើមាន)','Mark affected area (if any)')+'</label>'
+   +'<div class="zone-btns">'+zones.map(z=>'<button type="button" class="zbtn" data-z="'+z[0]+'" onclick="toggleZone(\''+z[0]+'\')">'+L(z[1],z[2])+'</button>').join('')+'</div>'
+   +'<label>'+t('note')+'</label><input id="fnn" placeholder="'+L('ឧ. ស្ងួតកែងជើងបន្តិច','e.g. Slightly dry heel')+'">'
+   +'<button class="main" onclick="addFeet()">'+L('រក្សាទុកការពិនិត្យជើង','Save Foot Check')+'</button></div>'
+   +'<div class="card"><h2>📖 '+L('ការណែនាំថែទាំជើងលម្អិត','Foot Care Guide')+'</h2>'+TIPS.map(x=>'<details class="tip"><summary>'+x[0]+' '+(lang==='km'?x[1]:x[2])+'</summary><div>'+(lang==='km'?x[3]:x[4])+'</div></details>').join('')+'</div>'
+   +'<div class="card"><h2>📜 '+L('ប្រវត្តិពិនិត្យជើង','History')+'</h2>'+(rows.length?rows.map(r=>'<div class="row"><div><b>'+r.date+'</b>'+(r.zones&&r.zones.length?' · <span style="color:var(--r2)">'+esc(r.zones.join(', '))+'</span>':'')+'<br><span class="muted">'+esc(r.note||'')+'</span></div><div>'+tag(r.state==='ok'?{c:'ok',km:'ធម្មតា',en:'Normal'}:{c:'bad',km:'មានបញ្ហា',en:'Problem'})+' <button class="small del-btn" onclick="removeItem(\'feet\',\''+r.id+'\')">✕</button></div></div>').join(''):'<div class="muted">'+t('empty')+'</div>')+'</div>';
+}
+function addFeet(){
+  D.feet.push({id:uid(),date:today(),state:val('fs'),zones:selectedZones.slice(),note:val('fnn')});
+  selectedZones=[];save();render();
+}
+
+/* ================= 9. EMERGENCY SOS PAGE ================= */
+function ico(x){const p=x.split('|');return '<div class="ico"><b>'+p[0]+'</b>'+(lang==='km'?p[1]:p[2])+'</div>'}
+function stepsHtml(a){return '<div class="steps">'+a.map((x,i)=>{const p=x.split('|');return (i?'<div class="arrow">⬇️</div>':'')+'<div class="step"><b>'+p[0]+'</b><span>'+(lang==='km'?p[1]:p[2])+'</span></div>'}).join('')+'</div>'}
+function sosBox(cls,hero,title,voiceTxt,signs,st){
+  return '<div class="sos '+cls+'"><div class="card-hdr"><div></div>'+speakBtnHtml(voiceTxt)+'</div><div class="hero">'+hero+'</div><h2 style="text-align:center;margin:4px 0 8px;color:inherit">'+title+'</h2><div class="ico-row">'+signs.map(ico).join('')+'</div>'+stepsHtml(st)+'</div>';
+}
+function page_sos(){
+  const c=D.contacts;
+  const lowV=L('សង្គ្រោះបឋមពេលជាតិស្ករទាបក្រោម ៧០៖ ១. ផឹកទឹកផ្លែឈើ ឬទឹកស្ករកន្លះកែវភ្លាម។ ២. រង់ចាំ ១៥ នាទី រួចវាស់ស្ករម្តងទៀត។ ៣. បើនៅទាប ធ្វើម្តងទៀត។ ៤. បើសន្លប់ ហាមបញ្ច្រកទឹក ឬអាហារ ត្រូវហៅឡានពេទ្យភ្លាម។',
+    'Low sugar under 70: 1. Drink half a glass of juice or sugar water immediately. 2. Wait 15 minutes and recheck. 3. Repeat if still low. 4. If unconscious, give nothing by mouth and call emergency help.');
+  const highV=L('ពេលជាតិស្ករខ្ពស់លើស ២៥០៖ ផឹកទឹកស្អាតឱ្យច្រើន ហើយទូរស័ព្ទសួរគ្រូពេទ្យ។ បើក្អួត ឈឺពោះ ឬដកដង្ហើមញាប់ ត្រូវទៅមន្ទីរពេទ្យភ្លាម។',
+    'High sugar over 250: Drink plenty of water and call the doctor. Go to hospital immediately if vomiting, stomach pain, or fast breathing occurs.');
+
+  return sosBox('sos-low','😰',L('ជាតិស្ករទាបពេក (ក្រោម ៧០)','Low Sugar Emergency (< 70)'),lowV,
+   ['💦|ញើសចេញ|Sweating','🤲|ដៃញ័រ|Shaky','😵|វិលមុខ|Dizzy','🍽️|ឃ្លានខ្លាំង|Hungry','😕|វង្វេងស្មារតី|Confused','💓|បេះដូងញាប់|Fast heart'],
+   ['🧃|ផឹកទឹកផ្លែឈើ ឬទឹកស្ករ កន្លះកែវ (១៥g ស្ករ)|Drink 1/2 glass juice or sugar water (15g carbs)','⏱️|រង់ចាំ ១៥ នាទី|Wait 15 minutes','🩸|វាស់ស្ករម្តងទៀត|Recheck blood sugar','🔁|នៅក្រោម ៧០? ផឹកម្តងទៀត|Still under 70? Repeat','😴|សន្លប់? ហាមបញ្ច្រកទឹក/អាហារ ហៅសង្គ្រោះភ្លាម|Unconscious? Nothing by mouth, call ambulance'])
+  +sosBox('sos-high','🥵',L('ជាតិស្ករខ្ពស់ខ្លាំង (លើស ២៥០)','Very High Sugar (> 250)'),highV,
+   ['🚰|ស្រេកទឹកខ្លាំង|Very thirsty','🚽|នោមញឹក|Frequent urine','😩|អស់កម្លាំង|Exhausted','👁️|ស្រវាំងភ្នែក|Blurry vision','🤮|ក្អួត|Vomiting','🍎|ដង្ហើមក្លិនផ្លែឈើ|Fruity breath'],
+   ['💧|ផឹកទឹកស្អាតឱ្យច្រើន|Drink plenty of clean water','📞|ទូរស័ព្ទពិគ្រោះជាមួយគ្រូពេទ្យ|Call your doctor','🏥|ក្អួត ឈឺពោះ ដកដង្ហើមញាប់? ទៅមន្ទីរពេទ្យភ្លាម|Vomiting, belly pain, fast breathing? Go to hospital'])
+  +sosBox('sos-hosp','🚑',L('ទៅមន្ទីរពេទ្យភ្លាម បើមានសញ្ញាទាំងនេះ','Go to Hospital Immediately For'),L('ទៅមន្ទីរពេទ្យភ្លាម បើមានឈឺទ្រូង ពិបាកដកដង្ហើម និយាយមិនច្បាស់ មាត់វៀច ទន់ដៃជើងម្ខាង ឬសន្លប់។','Go to hospital immediately for chest pain, trouble breathing, slurred speech, face droop, one-sided weakness, or fainting.'),
+   ['💔|ឈឺទ្រូង|Chest pain','🫁|ពិបាកដកដង្ហើម|Hard to breathe','🗣️|និយាយមិនច្បាស់|Slurred speech','😶|មាត់វៀច|Face droop','💪|ទន់ដៃជើងម្ខាង|Weak side','⚡|ប្រកាច់ / សន្លប់|Seizure / faint'],
+   ['📞|ហៅសង្គ្រោះបន្ទាន់ (១១៩) ឬនាំទៅមន្ទីរពេទ្យភ្លាម|Call emergency (119) or go to hospital now','🧍|កុំទុកអ្នកជំងឺនៅម្នាក់ឯង|Never leave the patient alone'])
+  +'<div class="card"><h2>📞 '+L('លេខទូរស័ព្ទសង្គ្រោះបន្ទាន់','Emergency Contacts')+'</h2>'
+   +(c.phone?'<a href="tel:'+esc(c.phone)+'"><button class="main" style="background:#1565c0;margin-bottom:8px">📞 '+L('ហៅទៅគ្រូពេទ្យ៖ ','Call Doctor: ')+esc(c.doctor||c.phone)+'</button></a>':'')
+   +(c.emergency?'<a href="tel:'+esc(c.emergency)+'"><button class="main" style="background:#c62828;margin-bottom:12px">🚑 '+L('ហៅលេខអាសន្ន៖ ','Call Emergency: ')+esc(c.emergency)+'</button></a>':'')
+   +'<label>'+L('ឈ្មោះគ្រូពេទ្យ','Doctor name')+'</label><input id="cdn" value="'+esc(c.doctor)+'">'
+   +'<label>'+L('លេខទូរស័ព្ទគ្រូពេទ្យ','Doctor phone')+'</label><input id="cdp" type="tel" value="'+esc(c.phone)+'">'
+   +'<label>'+L('លេខអាសន្ន / មន្ទីរពេទ្យ (ឧ. 119)','Emergency / Hospital phone (e.g. 119)')+'</label><input id="cde" type="tel" value="'+esc(c.emergency)+'">'
+   +'<button class="sec" onclick="saveContacts()">'+t('save')+'</button></div>';
+}
+function saveContacts(){D.contacts={doctor:val('cdn'),phone:val('cdp'),emergency:val('cde')};save();render()}
+
+/* ================= 10. REPORT / WEEKLY PAGE ================= */
+function page_week(){
+  const from=daysAgo(6);
+  const s=D.sugar.filter(x=>x.date>=from);
+  const avg=s.length?Math.round(s.reduce((a,x)=>a+x.value,0)/s.length):0;
+  const estA1c=avg?((avg+46.7)/28.7).toFixed(1):'-';
+  const lo=s.filter(x=>x.value<70).length;
+  const hi=s.filter(x=>x.value>=70&&sugarStatus(x.value,x.when).c==='bad').length;
+  const inr=s.filter(x=>sugarStatus(x.value,x.when).c==='ok').length;
+  const mv=D.move.filter(x=>x.date>=from).reduce((a,x)=>a+Number(x.min||0),0);
+  const days=new Set(D.medLog.filter(x=>x.date>=from).map(x=>x.date)).size;
+  const feet=new Set(D.feet.filter(x=>x.date>=from).map(x=>x.date)).size;
+  const b=D.body.filter(x=>x.date>=from).sort((a,b)=>a.date<b.date?1:-1)[0];
+
+  return '<div class="card"><div class="card-hdr"><h2>📊 '+L('របាយការណ៍សុខភាព ៧ ថ្ងៃចុងក្រោយ','7-Day Health Report')+'</h2><button class="small ok-btn no-print" onclick="window.print()">🖨️ '+L('បោះពុម្ព / PDF','Print / PDF')+'</button></div>'
+   +'<div class="muted" style="margin-bottom:10px">'+from+' → '+today()+'</div>'
+   +'<div class="grid">'
+   +'<div class="stat"><small>'+L('មធ្យមភាគជាតិស្ករ','Avg Blood Sugar')+'</small><div class="big">'+(avg||'-')+'</div><span class="muted">mg/dL (Est. HbA1c ~'+estA1c+'%)</span></div>'
+   +'<div class="stat blue"><small>'+L('ស្ថិតក្នុងគោលដៅ','In Target Range')+'</small><div class="big">'+(s.length?Math.round(100*inr/s.length)+'%':'-')+'</div><span class="muted">'+inr+'/'+s.length+' '+L('ដង','readings')+'</span></div>'
+   +'<div class="stat '+(lo||hi?'red':'')+'"><small>'+L('ខ្ពស់ / ទាប','High / Low')+'</small><div class="big">'+hi+' / '+lo+'</div><span class="muted">'+L('ដង','events')+'</span></div>'
+   +'<div class="stat"><small>'+L('ហាត់ប្រាណសរុប','Exercise Total')+'</small><div class="big">'+mv+'</div><span class="muted">/ 150 '+L('នាទី','min')+'</span></div>'
+   +'<div class="stat"><small>'+L('ថ្ងៃបានលេបថ្នាំ','Medicine Days')+'</small><div class="big">'+days+'/7</div></div>'
+   +'<div class="stat"><small>'+L('ថ្ងៃពិនិត្យជើង','Foot Check Days')+'</small><div class="big">'+feet+'/7</div></div>'
+   +'</div>'
+   +'<div class="stat amber" style="margin-top:10px"><small>'+L('ទម្ងន់ · សម្ពាធឈាមចុងក្រោយ','Latest Weight · BP')+'</small><div class="big" style="font-size:22px">'+(b?(b.w||'-')+' kg · '+(b.sys||'-')+'/'+(b.dia||'-')+' mmHg':'-')+'</div></div>'
+   +'</div>'
+   +'<div class="card"><h2>💬 '+L('សំណួរ និងកំណត់ចំណាំសម្រាប់គ្រូពេទ្យ','Notes & Questions for Doctor')+'</h2>'
+   +'<textarea id="dq" rows="4" placeholder="'+L('សរសេររោគសញ្ញា ឬសំណួរដែលចង់សួរគ្រូពេទ្យ...','Write symptoms or questions for your doctor...')+'" onchange="localStorage.setItem(\'dq\',this.value)">'+esc(localStorage.getItem('dq')||'')+'</textarea>'
+   +'<div class="muted" style="margin-top:8px">'+L('បង្ហាញទំព័រនេះ ឬចុចបោះពុម្ព PDF ជូនគ្រូពេទ្យពេលទៅពិនិត្យ។','Show this page or Print/PDF for your doctor at your visit.')+'</div></div>'+(function(){var from30=daysAgo(29),s30=D.sugar.filter(function(x){return x.date>=from30});var avg30=s30.length?Math.round(s30.reduce(function(a,x){return a+x.value},0)/s30.length):0;var a1c30=avg30?((avg30+46.7)/28.7).toFixed(1):'-';var mv30=D.move.filter(function(x){return x.date>=from30}).reduce(function(a,x){return a+Number(x.min||0)},0);return '<div class="card"><h2>🩺 '+L('សង្ខេប ៣០ ថ្ងៃសម្រាប់គ្រូពេទ្យ','30-Day Doctor Summary')+'</h2><div class="muted" style="margin-bottom:8px">'+from30+' → '+today()+'</div><div class="grid"><div class="stat blue"><small>'+L('មធ្យម ៣០ ថ្ងៃ','30-Day Avg')+'</small><div class="big">'+(avg30||'-')+'</div><span class="muted">mg/dL (HbA1c ~'+a1c30+'%)</span></div><div class="stat"><small>'+L('ហាត់ប្រាណ ៣០ ថ្ងៃ','30-Day Exercise')+'</small><div class="big">'+mv30+'</div><span class="muted">'+L('នាទី','minutes')+'</span></div></div><div class="muted" style="margin-top:10px">'+L('កំណត់ត្រាជាតិស្ករទាប (<70) សរុប៖ ','Total low sugar (<70) events: ')+D.hypoLog.length+'</div></div>';})();
+}
+
+/* ================= 11. NOTIFICATIONS PAGE ================= */
+function page_notif(){
+  const perm=notifSupported()?Notification.permission:'unsupported';
+  const permText=perm==='granted'?L('🟢 បានអនុញ្ញាតរួចរាល់ (សកម្ម)','🟢 Allowed (Active)')
+    :(perm==='denied'?L('🔴 ត្រូវបានបិទក្នុង Browser (សូមបើកក្នុង Settings)','🔴 Blocked in Browser Settings')
+    :L('🟡 មិនទាន់បើកការអនុញ្ញាត','🟡 Permission not enabled yet'));
+
+  return '<div class="card"><h2>🔔 '+L('ការកំណត់ការរំលឹក (Notifications)','Notification Settings')+'</h2>'
+   +'<div class="row"><div><b>'+L('ស្ថានភាព Notification ប្រព័ន្ធ','System Notification Status')+'</b><br><span class="muted">'+permText+'</span></div>'
+   +(perm!=='granted'&&perm!=='unsupported'?'<button class="small ok-btn" onclick="requestNotifPerm()">'+L('បើកឥឡូវនេះ','Enable')+'</button>':'')+'</div>'
+   +'<div class="row"><div><b>🔊 '+L('សំឡេងជួងរំលឹក (Chime)','Reminder Chime Sound')+'</b><br><span class="muted">'+L('បន្លឺសំឡេងពេលដល់ម៉ោងរំលឹក','Play a chime when a reminder triggers')+'</span></div>'
+   +'<label class="switch"><input type="checkbox" '+(D.settings.sound?'checked':'')+' onchange="D.settings.sound=this.checked;save()"><span class="slider"></span></label></div>'
+   +'<div class="row"><div><b>🗣️ '+L('ល្បឿនអានសំឡេង','Speech Rate')+'</b><br><span class="muted">'+L('ជ្រើសល្បឿនសំឡេង','Choose voice speed')+'</span></div>'
+   +'<select style="width:auto;padding:8px 10px;font-size:15px" onchange="D.settings.ttsRate=Number(this.value);save()"><option value="0.78" '+(Number(D.settings.ttsRate)<=0.8?'selected':'')+'>0.8x ('+L('យឺត','Slow')+')</option><option value="0.92" '+(Number(D.settings.ttsRate)>0.8&&Number(D.settings.ttsRate)<1.1?'selected':'')+'>0.9x ('+L('ធម្មតា','Normal')+')</option><option value="1.15" '+(Number(D.settings.ttsRate)>=1.1?'selected':'')+'>1.15x ('+L('លឿន','Faster')+')</option></select></div>'
+   +'<div class="row"><div><b>👴 '+L('របៀបអក្សរធំ (Senior Mode)','Senior Mode')+'</b><br><span class="muted">'+L('អក្សរ និងប៊ូតុងធំ','Large text & buttons')+'</span></div>'
+   +'<label class="switch"><input type="checkbox" '+(D.settings.senior?'checked':'')+' onchange="toggleSeniorMode(this.checked)"><span class="slider"></span></label></div>'
+   +'<div class="row"><div><b>🔒 '+L('កូដ PIN ៤ ខ្ទង់','4-Digit PIN')+'</b><br><span class="muted">'+L('ទុកទទេដើម្បីបិទ','Leave blank to disable')+'</span></div>'
+   +'<div style="display:flex;gap:6px"><input id="pinInput" type="password" inputmode="numeric" maxlength="4" style="width:90px;padding:8px" value="'+esc(D.settings.pin||'')+'" placeholder="1234"><button class="small ok-btn" onclick="setPinCode()">'+t('save')+'</button></div></div>'
+   +'<div style="margin-top:8px"><button class="small" onclick="replayLastSpeech()">🔁 '+L('ស្តាប់សារចុងក្រោយម្តងទៀត','Replay Last Voice')+'</button></div>'
+   +'<button class="sec" onclick="testNotification()">🔔 '+L('សាកល្បងលោតការរំលឹក & សំឡេង','Test Notification & Sound')+'</button>'
+   +'<div class="muted" style="margin-top:8px">'+L('💡 ចំណាំ៖ សូមបើកទំព័រកម្មវិធីនេះទុក (ឬ Add to Home Screen លើទូរស័ព្ទ) ដើម្បីឱ្យការរំលឹកតាមម៉ោងដំណើរការបានទៀងទាត់។','💡 Tip: Keep this app tab open or Add to Home Screen so scheduled notifications trigger reliably.')+'</div></div>'
+
+   +'<div class="card"><h2>⏰ '+L('កាលវិភាគរំលឹកប្រចាំថ្ងៃ','Daily Scheduled Reminders')+'</h2>'
+   +D.reminders.map(r=>'<div class="row"><div><b>'+esc(lang==='km'?r.titleKm:(r.titleEn||r.titleKm))+'</b><br><span class="muted">🕒 '+esc(r.time)+'</span></div>'
+     +'<div style="display:flex;align-items:center;gap:8px">'
+     +'<label class="switch"><input type="checkbox" '+(r.on?'checked':'')+' onchange="toggleRem(\''+r.id+'\',this.checked)"><span class="slider"></span></label>'
+     +(r.id.startsWith('r')&&r.id.length===2?'':'<button class="small del-btn" onclick="removeItem(\'reminders\',\''+r.id+'\')">✕</button>')
+     +'</div></div>').join('')
+   +'</div>'
+
+   +'<div class="card"><h2>➕ '+L('បន្ថែមម៉ោងរំលឹកថ្មី','Add Custom Reminder')+'</h2>'
+   +'<label>'+L('ខ្លឹមសាររំលឹក','Reminder title')+'</label><input id="rt" placeholder="'+L('ឧ. វាស់ជាតិស្ករក្រោយបាយថ្ងៃត្រង់','e.g. Check sugar after lunch')+'">'
+   +'<div class="grid"><div><label>'+t('time')+'</label><input id="rtm" type="time" value="13:30"></div>'
+   +'<div><label>'+L('បើកទៅទំព័រ','Open page')+'</label><select id="rtp"><option value="sugar">'+t('sugar')+'</option><option value="meds">'+t('meds')+'</option><option value="move">'+t('move')+'</option><option value="feet">'+t('feet')+'</option><option value="food">'+t('food')+'</option></select></div></div>'
+   +'<button class="main" onclick="addRem()">'+t('save')+'</button></div>';
+}
+function toggleRem(id,on){const r=D.reminders.find(x=>x.id===id);if(r){r.on=on;save();render();}}
+function addRem(){
+  const title=val('rt').trim();if(!title)return;
+  D.reminders.push({id:uid(),titleKm:title,titleEn:title,time:val('rtm')||'12:00',type:val('rtp'),on:true});
+  save();render();
+}
+
+const PAGE_FN={home:page_home,sugar:page_sugar,meds:page_meds,food:page_food,move:page_move,body:page_body,checks:page_checks,feet:page_feet,sos:page_sos,week:page_week,notif:page_notif};
+const AFTER={sugar:after_sugar};
+
+render();
+</script>
+</body>
+</html>
